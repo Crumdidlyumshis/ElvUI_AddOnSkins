@@ -129,13 +129,18 @@ S:AddCallbackForAddon("Mapster", "Mapster", function()
 	end)
 
 	E:Delay(0.5, function()
-		MapsterOptionsButton:Point("TOPRIGHT", WorldMapPositioningGuide, "TOPRIGHT", -50, -3)
-		MapsterOptionsButton.SetPoint = E.noop
+		if MapsterOptionsButton then
+			MapsterOptionsButton:Point("TOPRIGHT", WorldMapPositioningGuide, "TOPRIGHT", -50, -3)
+			MapsterOptionsButton.SetPoint = E.noop
 
-		MapsterQuestObjectivesDropDown:Point("BOTTOMRIGHT", WorldMapPositioningGuide, "BOTTOMRIGHT", -7, -4)
+			S:HandleButton(MapsterOptionsButton)
+		end
 
-		S:HandleButton(MapsterOptionsButton)
-		S:HandleDropDownBox(MapsterQuestObjectivesDropDown)
+		if MapsterQuestObjectivesDropDown then
+			MapsterQuestObjectivesDropDown:Point("BOTTOMRIGHT", WorldMapPositioningGuide, "BOTTOMRIGHT", -7, -4)
+
+			S:HandleDropDownBox(MapsterQuestObjectivesDropDown)
+		end
 	end)
 
 	do -- Scaler
