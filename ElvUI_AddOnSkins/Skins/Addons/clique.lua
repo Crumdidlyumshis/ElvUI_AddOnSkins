@@ -14,6 +14,7 @@ local FauxScrollFrame_GetOffset = FauxScrollFrame_GetOffset
 
 S:AddCallbackForAddon("Clique", "Clique", function()
 	if not E.private.addOnSkins.Clique then return end
+	if not Clique.CreateOptionsFrame then return end -- newer versions use another config
 
 	E:Delay(0.5, function()
 		CliquePulloutTab:StyleButton(nil, true)
