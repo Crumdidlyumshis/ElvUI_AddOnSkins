@@ -7,97 +7,28 @@ if not AS:IsAddonLODorEnabled("Talented") then return end
 local unpack = unpack
 
 -- Talented r660
+-- Talented All-In-One v2.4.8: https://github.com/bkader/Talented_WoTLK
 
-S:AddCallbackForAddon("Talented", "Talented", function()
-	if not E.private.addOnSkins.Talented then return end
+local function SkinSpecTabs()
+	local tabs = Talented.tabs
+	if not tabs or tabs.isSkinned then return end
 
-	local function SkinButton(button)
-		S:HandleButton(button, true)
-		button.left:Kill()
-		button.middle:Kill()
-		button.right:Kill()
+	tabs:Point("TOPLEFT", TalentedFrame, "TOPRIGHT", -1, -40)
+
+	for _, tab in ipairs({"spec1", "spec2", "petspec1"}) do
+		tab = tabs[tab]
+		tab:SetTemplate("Default")
+		tab:StyleButton()
+		tab:DisableDrawLayer("BACKGROUND")
+		tab:GetNormalTexture():SetInside(tab.backdrop)
+		tab:GetNormalTexture():SetTexCoord(unpack(E.TexCoords))
 	end
 
-	S:SecureHook(Talented, "CreateBaseFrame", function()
-		TalentedFrame:StripTextures()
-		TalentedFrame:SetTemplate("Transparent")
+	tabs.isSkinned = true
+end
 
-		S:HandleCloseButton(TalentedFrame.close, TalentedFrame)
-
-		SkinButton(TalentedFrame.bactions)
-		SkinButton(TalentedFrame.bmode)
-		SkinButton(TalentedFrame.bglyphs)
-		SkinButton(TalentedFrame.bactivate)
-
-		TalentedFrame.bactivate:Point("BOTTOM", TalentedFrame, 0, 3)
-
-		TalentedFrame.editname:Height(18)
-		TalentedFrame.editname:DisableDrawLayer("BACKGROUND")
-		S:HandleEditBox(TalentedFrame.editname)
-
-		S:HandleCheckBox(TalentedFrame.checkbox)
-
-		S:Unhook(Talented, "CreateBaseFrame")
-	end)
-
-	S:RawHook(Talented, "MakeButton", function(self, parent)
-		local button = S.hooks[self].MakeButton(self, parent)
-
-		if not button.isSkinned then
-			button:SetTemplate("Default")
-			button:StyleButton()
-
-			button:DisableDrawLayer("BACKGROUND")
-			button:SetNormalTexture(nil)
-			button.SetNormalTexture = E.noop
-
-			button.texture:SetInside(button)
-			button.texture:SetTexCoord(unpack(E.TexCoords))
-			button.texture:SetDrawLayer("ARTWORK")
-
-			button.rank:SetFont(E.LSM:Fetch("font", E.db["general"].font), 12, "OUTLINE")
-			button.rank:Point("CENTER", button, "BOTTOMRIGHT", 2, 0)
-			button.rank.texture:Kill()
-
-			button.isSkinned = true
-		end
-
-		return button
-	end)
-
-	S:RawHook(Talented, "GetButtonTarget", function(self, button)
-		local target = S.hooks[self].GetButtonTarget(self, button)
-
-		if not target.isSkinned then
-			target:SetFont(E.LSM:Fetch("font", E.db["general"].font), 12, "OUTLINE")
-			target:Point("CENTER", button, "TOPRIGHT", 2, 0)
-			target.texture:Kill()
-
-			target.isSkinned = true
-		end
-
-		return target
-	end)
-
-	S:RawHook(Talented, "MakeTalentFrame", function(self, parent, width, height)
-		local tree = S.hooks[self].MakeTalentFrame(self, parent, width, height)
-
-		if not tree.isSkinned then
-			tree.clear:GetNormalTexture():SetDesaturated(true)
-			tree.clear:GetPushedTexture():SetDesaturated(true)
-			tree.clear:GetHighlightTexture():SetDesaturated(true)
-
-			tree.isSkinned = true
-		end
-
-		return tree
-	end)
-
-	AS:SkinLibrary("Dewdrop-2.0")
-end)
-
-S:AddCallbackForAddon("Talented_GlyphFrame", "Talented_GlyphFrame", function()
-	if not E.private.addOnSkins.Talented then return end
+local function SkinGlyphFrame()
+	if not TalentedGlyphs or TalentedGlyphs.isSkinned then return end
 
 	TalentedGlyphs:CreateBackdrop("Transparent")
 	TalentedGlyphs.backdrop:Point("TOPLEFT", 11, -12)
@@ -170,27 +101,124 @@ S:AddCallbackForAddon("Talented_GlyphFrame", "Talented_GlyphFrame", function()
 
 	S:HandleCheckBox(TalentedGlyphs.checkbox)
 	TalentedGlyphs.checkbox:Point("BOTTOMLEFT", 15, 80)
+
+	TalentedGlyphs.isSkinned = true
+end
+
+S:AddCallbackForAddon("Talented", "Talented", function()
+	if not E.private.addOnSkins.Talented then return end
+
+	local function SkinButton(button)
+		S:HandleButton(button, true)
+		button.left:Kill()
+		button.middle:Kill()
+		button.right:Kill()
+	end
+
+	S:SecureHook(Talented, "CreateBaseFrame", function()
+		TalentedFrame:StripTextures()
+		TalentedFrame:SetTemplate("Transparent")
+
+		S:HandleCloseButton(TalentedFrame.close, TalentedFrame)
+
+		SkinButton(TalentedFrame.bactions)
+		SkinButton(TalentedFrame.bmode)
+		SkinButton(TalentedFrame.bglyphs)
+		SkinButton(TalentedFrame.bactivate)
+
+		TalentedFrame.bactivate:Point("BOTTOM", TalentedFrame, 0, 3)
+
+		TalentedFrame.editname:Height(18)
+		TalentedFrame.editname:DisableDrawLayer("BACKGROUND")
+		S:HandleEditBox(TalentedFrame.editname)
+
+		S:HandleCheckBox(TalentedFrame.checkbox)
+
+		-- All-In-One creates the spec tabs with the base frame
+		SkinSpecTabs()
+
+		S:Unhook(Talented, "CreateBaseFrame")
+	end)
+
+	S:RawHook(Talented, "MakeButton", function(self, parent)
+		local button = S.hooks[self].MakeButton(self, parent)
+
+		if not button.isSkinned then
+			button:SetTemplate("Default")
+			button:StyleButton()
+
+			button:DisableDrawLayer("BACKGROUND")
+			button:SetNormalTexture(nil)
+			button.SetNormalTexture = E.noop
+
+			button.texture:SetInside(button)
+			button.texture:SetTexCoord(unpack(E.TexCoords))
+			button.texture:SetDrawLayer("ARTWORK")
+
+			button.rank:SetFont(E.LSM:Fetch("font", E.db["general"].font), 12, "OUTLINE")
+			button.rank:Point("CENTER", button, "BOTTOMRIGHT", 2, 0)
+			button.rank.texture:Kill()
+
+			button.isSkinned = true
+		end
+
+		return button
+	end)
+
+	S:RawHook(Talented, "GetButtonTarget", function(self, button)
+		local target = S.hooks[self].GetButtonTarget(self, button)
+
+		if not target.isSkinned then
+			target:SetFont(E.LSM:Fetch("font", E.db["general"].font), 12, "OUTLINE")
+			target:Point("CENTER", button, "TOPRIGHT", 2, 0)
+			target.texture:Kill()
+
+			target.isSkinned = true
+		end
+
+		return target
+	end)
+
+	S:RawHook(Talented, "MakeTalentFrame", function(self, parent, width, height)
+		local tree = S.hooks[self].MakeTalentFrame(self, parent, width, height)
+
+		if not tree.isSkinned then
+			tree.clear:GetNormalTexture():SetDesaturated(true)
+			tree.clear:GetPushedTexture():SetDesaturated(true)
+			tree.clear:GetHighlightTexture():SetDesaturated(true)
+
+			tree.isSkinned = true
+		end
+
+		return tree
+	end)
+
+	-- All-In-One has no separate Talented_GlyphFrame addon
+	if Talented.CreateGlyphFrame then
+		if TalentedGlyphs then
+			SkinGlyphFrame()
+		else
+			hooksecurefunc(Talented, "CreateGlyphFrame", SkinGlyphFrame)
+			hooksecurefunc(Talented, "OpenGlyphFrame", SkinGlyphFrame)
+			hooksecurefunc(Talented, "USE_GLYPH", SkinGlyphFrame)
+		end
+	end
+
+	AS:SkinLibrary("Dewdrop-2.0")
+end)
+
+S:AddCallbackForAddon("Talented_GlyphFrame", "Talented_GlyphFrame", function()
+	if not E.private.addOnSkins.Talented then return end
+
+	SkinGlyphFrame()
 end)
 
 S:AddCallbackForAddon("Talented_SpecTabs", "Talented_SpecTabs", function()
 	if not E.private.addOnSkins.Talented then return end
 
-	local function skinTabs()
-		Talented.tabs:Point("TOPLEFT", TalentedFrame, "TOPRIGHT", -1, -40)
-
-		for _, tab in ipairs({"spec1", "spec2", "petspec1"}) do
-			tab = Talented.tabs[tab]
-			tab:SetTemplate("Default")
-			tab:StyleButton()
-			tab:DisableDrawLayer("BACKGROUND")
-			tab:GetNormalTexture():SetInside(tab.backdrop)
-			tab:GetNormalTexture():SetTexCoord(unpack(E.TexCoords))
-		end
-	end
-
 	if Talented.base then
-		skinTabs()
+		SkinSpecTabs()
 	else
-		hooksecurefunc(Talented, "CreateBaseFrame", skinTabs)
+		hooksecurefunc(Talented, "CreateBaseFrame", SkinSpecTabs)
 	end
 end)
