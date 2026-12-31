@@ -1,6 +1,7 @@
 local E, L, V, P, G = unpack(ElvUI)
 local S = E:GetModule("Skins")
 local AS = E:GetModule("AddOnSkins")
+local TT = E:GetModule("Tooltip")
 
 local _G = _G
 local ipairs = ipairs
@@ -758,30 +759,27 @@ local function SkinDropDownMenu(libName)
 	return true
 end
 
-local LQT = LibStub("LibQTip-1.0", true)
-if LQT then
-	S:SecureHook(LQT, 'Acquire', function()
-		for _, tooltip in LQT:IterateTooltips() do
-			if not tooltip.isSkinned then
-				tooltip:StripTextures(true)
-				tooltip:CreateBackdrop("Transparent")
-				-- tooltip.isSkinned = true
+-- the tooltips copy the backdrop of the GameTooltip each time, but with the colors of Blizzard
+local function StyleLibQTip(lib, key)
+	for tooltipKey, tooltip in lib:IterateTooltips() do
+		if tooltipKey == key then
+			if E.private.tooltip.enable then
+				TT:SetStyle(tooltip)
+			else
+				tooltip:SetTemplate("Transparent")
 			end
 		end
-	end)
+	end
+end
+
+local LQT = LibStub("LibQTip-1.0", true)
+if LQT then
+	S:SecureHook(LQT, 'Acquire', StyleLibQTip)
 end
 
 local LQTRS = LibStub("LibQTip-1.0RS", true)
 if LQTRS then
-	S:SecureHook(LQTRS, 'Acquire', function()
-		for _, tooltip in LQTRS:IterateTooltips() do
-			if not tooltip.isSkinned then
-				tooltip:StripTextures(true)
-				tooltip:CreateBackdrop("Transparent")
-				-- tooltip.isSkinned = true
-			end
-		end
-	end)
+	S:SecureHook(LQTRS, 'Acquire', StyleLibQTip)
 end
 
 local function SkinLibQTip(lib)
