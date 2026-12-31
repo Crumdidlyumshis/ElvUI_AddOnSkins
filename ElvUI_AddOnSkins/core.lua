@@ -167,11 +167,7 @@ end
 function AS:RegisterAddonOption(addonName, options)
 	if not self:IsAddonLODorEnabled(addonName) then return end
 
-	options[addonName] = {
-		type = "toggle",
-		name = addonName,
-		desc = L["TOGGLESKIN_DESC"],
-	}
+	options[addonName] = ACH:Toggle(addonName, L["TOGGLESKIN_DESC"])
 end
 
 do -- the title on top, a label with big centered text
