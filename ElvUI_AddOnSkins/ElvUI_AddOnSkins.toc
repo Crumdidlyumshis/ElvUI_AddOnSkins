@@ -1,6 +1,6 @@
 ## Interface: 30300
 ## Author: Bunny, Azilroka, Sortokk
-## Version: 1.06
+## Version: 1.07
 ## Title: |cff1784d1E|cff3399d1l|cff4daed1v|cff66c3d1U|cff80d8d1I|r |cffffffffAddOnSkins|r
 ## Notes: AddOn skins for ElvUI :)
 ## RequiredDeps: ElvUI

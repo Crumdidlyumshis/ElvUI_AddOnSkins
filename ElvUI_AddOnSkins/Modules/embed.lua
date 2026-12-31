@@ -206,10 +206,17 @@ function EMB:WindowResize()
 
 	self:UpdateSwitchButton()
 
-	if IsAddOnLoaded("ElvUI_Config") then
-		E.Options.args.addOnSkins.args.embed.args.leftWindowWidth.min = floor(chatPanel:GetWidth() * .25)
-		E.Options.args.addOnSkins.args.embed.args.leftWindowWidth.max = floor(chatPanel:GetWidth() * .75)
-	end
+	self:UpdateWidthRange()
+end
+
+function EMB:UpdateWidthRange()
+	local options = E.Options.args.addOnSkins
+	if not options then return end -- the options are not open yet
+
+	local width = (E.db.addOnSkins.embed.rightChatPanel and RightChatPanel or LeftChatPanel):GetWidth()
+	local range = options.args.embed.args.general.args.panels.args.leftWindowWidth
+	range.min = floor(width * .25)
+	range.max = floor(width * .75)
 end
 
 function EMB:UpdateSwitchButton()
