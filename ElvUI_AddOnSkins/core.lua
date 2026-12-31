@@ -114,6 +114,7 @@ local addonList = {
 	"QDKP2_GUI",
 	"LootWonAlert",
 	"AwesomeCVar",
+	"ViragDevTool",
 }
 local addonAlias = {
 	["DBM"] = "DBM-Core",
