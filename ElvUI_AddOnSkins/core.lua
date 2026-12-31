@@ -192,7 +192,7 @@ local function getOptions()
 		order = 50,
 		type = "group",
 		childGroups = "tab",
-		name = string.format("|cff1784d1%s|r", L["AddOn Skins"]),
+		name = string.format("|cff1784d1E|cff3399d1l|cff4daed1v|cff66c3d1U|cff80d8d1I|r |cffffffff%s|r", L["AddOn Skins"]),
 		args = {
 			skins = {
 				order = 1,
