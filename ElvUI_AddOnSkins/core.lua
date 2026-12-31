@@ -1,12 +1,16 @@
 local E, L, V, P, G = unpack(ElvUI)
 local EP = E.Libs.EP
+local ACH = E.Libs.ACH
 local AS = E:NewModule("AddOnSkins")
 
 local AddOnName = ...
 
-local lower = string.lower
+local _G = _G
+local ipairs, pairs = ipairs, pairs
+local format, lower = string.format, string.lower
 
 local GetAddOnInfo = GetAddOnInfo
+local GetAddOnMetadata = GetAddOnMetadata
 local IsAddOnLoadOnDemand = IsAddOnLoadOnDemand
 
 local addonList = {
@@ -169,7 +173,103 @@ function AS:RegisterAddonOption(addonName, options)
 	}
 end
 
+do -- the title on top, a label with big centered text
+	local AceGUI = E.Libs.AceGUI
+	local font = CreateFont("ElvUI_AddOnSkinsTitleFont")
+
+	AceGUI:RegisterWidgetType("AddOnSkins_Title", function()
+		local widget = AceGUI.WidgetRegistry.Label()
+		widget.type = "AddOnSkins_Title"
+
+		local OnAcquire, SetFontObject = widget.OnAcquire, widget.SetFontObject
+		widget.OnAcquire = function(self)
+			E:SetFont(font, E.media.normFont, 40, "SHADOW")
+
+			OnAcquire(self)
+			self:SetJustifyH("CENTER")
+		end
+		widget.SetFontObject = function(self)
+			SetFontObject(self, font)
+		end
+
+		return widget
+	end, 1)
+end
+
+local iconCoords = {0.08, 0.92, 0.08, 0.92}
+
+local function inlineGroup(name, order, get, set, disabled)
+	local group = ACH:Group(name, nil, order, nil, get, set, disabled)
+	group.inline = true
+
+	return group
+end
+
+-- an entry of the list on the left
+local function page(name, order, color, icon)
+	local group = ACH:Group(format("|cff%s%s|r", color, name), nil, order, "tab")
+	group.icon = [[Interface\Icons\]]..icon
+	group.iconCoords = iconCoords
+
+	return group
+end
+
+-- a tab of a page, starts with a box that explains it
+local function section(name, order, desc, get, set, disabled, hidden)
+	local group = ACH:Group(name, nil, order, nil, get, set, disabled, hidden)
+	group.args.desc = inlineGroup(L["Description"], 0)
+	group.args.desc.args.text = ACH:Description(desc, 1, "medium")
+
+	return group
+end
+
+local function getSetting(info) return E.db.addOnSkins[info[#info]] end
+local function setSetting(info, value) E.db.addOnSkins[info[#info]] = value end
+
+local function notInstalled(addonName)
+	return function() return not AS:IsAddonLODorEnabled(addonName) end
+end
+
+local backdropValues = {
+	Default = L["Default"],
+	Transparent = L["Transparent"],
+	NoBackdrop = NONE
+}
+
+-- the skins use these directly, so no shadows
+local outlineValues = {
+	NONE = L["None"],
+	OUTLINE = "OUTLINE",
+	MONOCHROMEOUTLINE = "MONOCHROMEOUTLINE",
+	THICKOUTLINE = "THICKOUTLINE"
+}
+
+local function meterOptions(addonName, key, order, update)
+	local function glossDisabled(template)
+		return function() return E.db.addOnSkins[template] ~= "Default" or not AS:IsAddonLODorEnabled(addonName) end
+	end
+
+	local group = section(addonName, order, format(L["Changes the backdrop of the window and the title of %s."], addonName), getSetting, function(info, value)
+		setSetting(info, value)
+
+		if _G[addonName] then -- could be not loaded yet
+			update(E.db.addOnSkins)
+		end
+	end, notInstalled(addonName))
+
+	local template, title = key.."Template", key.."TitleTemplate"
+	group.args[template] = ACH:Select(L["Template"], nil, 1, backdropValues)
+	group.args[template.."Gloss"] = ACH:Toggle(L["Template Gloss"], nil, 2, nil, nil, nil, nil, nil, glossDisabled(template))
+	group.args.spacer = ACH:Spacer(3, "full")
+	group.args[title] = ACH:Select(L["Title Template"], nil, 4, backdropValues)
+	group.args[title.."Gloss"] = ACH:Toggle(L["Title Template Gloss"], nil, 5, nil, nil, nil, nil, nil, glossDisabled(title))
+
+	return group
+end
+
 local function getOptions()
+	local EMB = E:GetModule("EmbedSystem")
+
 	local positionValues = {
 		TOPLEFT = "TOPLEFT",
 		LEFT = "LEFT",
@@ -182,453 +282,137 @@ local function getOptions()
 		BOTTOM = "BOTTOM"
 	}
 
-	local backdropValues = {
-		["Default"] = L["Default"],
-		["Transparent"] = L["Transparent"],
-		["NoBackdrop"] = NONE
-	}
+	local fontSize = {min = 6, max = 22, step = 1}
+	local version = GetAddOnMetadata(AddOnName, "Version")
 
-	local options = {
-		order = 50,
-		type = "group",
-		childGroups = "tab",
-		name = string.format("|cff1784d1E|cff3399d1l|cff4daed1v|cff66c3d1U|cff80d8d1I|r |cffffffff%s|r", L["AddOn Skins"]),
-		args = {
-			skins = {
-				order = 1,
-				type = "group",
-				childGroups = "tab",
-				name = L["Skins"],
-				get = function(info) return E.private.addOnSkins[info[#info]] end,
-				set = function(info, value)
-					E.private.addOnSkins[info[#info]] = value
-					E:StaticPopup_Show("PRIVATE_RL")
-				end,
-				args = {
-					header = {
-						order = 1,
-						type = "header",
-						name = L["Skins"]
-					}
-				}
-			},
-			misc = {
-				order = 2,
-				type = "group",
-				childGroups = "tab",
-				name = L["Misc Options"],
-				args = {
-					header = {
-						order = 1,
-						type = "header",
-						name = L["Misc Options"],
-					},
-					skadaGroup = {
-						order = 2,
-						type = "group",
-						name = "Skada",
-						get = function(info) return E.db.addOnSkins[info[#info]] end,
-						set = function(info, value)
-							E.db.addOnSkins[info[#info]] = value
-							Skada:ApplySettings()
-						end,
-						disabled = function() return not AS:IsAddonLODorEnabled("Skada") end,
-						args = {
-							skadaTemplate = {
-								order = 1,
-								type = "select",
-								name = L["Template"],
-								values = backdropValues
-							},
-							skadaTemplateGloss = {
-								order = 2,
-								type = "toggle",
-								name = L["Template Gloss"],
-								disabled = function() return E.db.addOnSkins.skadaTemplate ~= "Default" or not AS:IsAddonLODorEnabled("Skada") end
-							},
-							spacer = {
-								order = 3,
-								type = "description",
-								name = ""
-							},
-							skadaTitleTemplate = {
-								order = 4,
-								type = "select",
-								name = L["Title Template"],
-								values = backdropValues
-							},
-							skadaTitleTemplateGloss = {
-								order = 5,
-								type = "toggle",
-								name = L["Title Template Gloss"],
-								disabled = function() return E.db.addOnSkins.skadaTitleTemplate ~= "Default" or not AS:IsAddonLODorEnabled("Skada") end
-							}
-						}
-					},
-					recountGroup = {
-						order = 3,
-						type = "group",
-						name = "Recount",
-						get = function(info) return E.db.addOnSkins[info[#info]] end,
-						set = function(info, value)
-							local db = E.db.addOnSkins
-							db[info[#info]] = value
-							Recount.MainWindow.header:SetTemplate(db.recountTitleTemplate, db.recountTitleTemplate == "Default" and db.recountTitleTemplateGloss or false)
-							Recount.MainWindow.backdrop:SetTemplate(db.recountTemplate, db.recountTemplate == "Default" and db.recountTemplateGloss or false)
-						end,
-						disabled = function() return not AS:IsAddonLODorEnabled("Recount") end,
-						args = {
-							recountTemplate = {
-								order = 1,
-								type = "select",
-								name = L["Template"],
-								values = backdropValues
-							},
-							recountTemplateGloss = {
-								order = 2,
-								type = "toggle",
-								name = L["Template Gloss"],
-								disabled = function() return E.db.addOnSkins.recountTemplate ~= "Default" or not AS:IsAddonLODorEnabled("Recount") end
-							},
-							spacer = {
-								order = 3,
-								type = "description",
-								name = ""
-							},
-							recountTitleTemplate = {
-								order = 4,
-								type = "select",
-								name = L["Title Template"],
-								values = backdropValues
-							},
-							recountTitleTemplateGloss = {
-								order = 5,
-								type = "toggle",
-								name = L["Title Template Gloss"],
-								disabled = function() return E.db.addOnSkins.recountTitleTemplate ~= "Default" or not AS:IsAddonLODorEnabled("Recount") end
-							}
-						}
-					},
-					omenGroup = {
-						order = 4,
-						type = "group",
-						name = "Omen",
-						get = function(info) return E.db.addOnSkins[info[#info]] end,
-						set = function(info, value)
-							local db = E.db.addOnSkins
-							db[info[#info]] = value
-							Omen.Title:SetTemplate(db.omenTitleTemplate, db.omenTitleTemplate == "Default" and db.omenTitleTemplateGloss or false)
-							Omen.BarList:SetTemplate(db.omenTemplate, db.omenTemplate == "Default" and db.omenTemplateGloss or false)
-						end,
-						disabled = function() return not AS:IsAddonLODorEnabled("Omen") end,
-						args = {
-							omenTemplate = {
-								order = 1,
-								type = "select",
-								name = L["Template"],
-								values = backdropValues
-							},
-							omenTemplateGloss = {
-								order = 2,
-								type = "toggle",
-								name = L["Template Gloss"],
-								disabled = function() return E.db.addOnSkins.omenTemplate ~= "Default" or not AS:IsAddonLODorEnabled("Omen") end
-							},
-							spacer = {
-								order = 3,
-								type = "description",
-								name = ""
-							},
-							omenTitleTemplate = {
-								order = 4,
-								type = "select",
-								name = L["Title Template"],
-								values = backdropValues
-							},
-							omenTitleTemplateGloss = {
-								order = 5,
-								type = "toggle",
-								name = L["Title Template Gloss"],
-								disabled = function() return E.db.addOnSkins.omenTitleTemplate ~= "Default" or not AS:IsAddonLODorEnabled("Omen") end
-							}
-						}
-					},
-					dbmGroup = {
-						order = 5,
-						type = "group",
-						name = "DBM",
-						get = function(info) return E.db.addOnSkins[info[#info]] end,
-						set = function(info, value)
-							E.db.addOnSkins[info[#info]] = value
-							if DBM.ReleaseRevision >= 20220412000000 then -- 9.2.14
-								DBT:ApplyStyle()
-							else
-								DBM.Bars:ApplyStyle()
-							end
-							DBM.BossHealth:UpdateSettings()
-						end,
-						disabled = function() return not AS:IsAddonLODorEnabled("DBM-Core") end,
-						args = {
-							dbmBarHeight = {
-								order = 1,
-								type = "range",
-								min = 6, max = 60, step = 1,
-								name = "Bar Height",
-								hidden = function() return DBM.ReleaseRevision > 7000 end
-							},
-							dbmBarTextYOffset = {
-								order = 2,
-								type = "range",
-								min = -5, max = 10, step = 1,
-								name = L["Bar Text Y-Offset"],
-								disabled = function() return not E.db.addOnSkins.DBMSkinHalf end
-							},
-							dbmFont = {
-								order = 3,
-								type = "select",
-								dialogControl = "LSM30_Font",
-								name = L["Font"],
-								values = AceGUIWidgetLSMlists.font,
-								hidden = function() return DBM.ReleaseRevision > 7000 end
-							},
-							dbmFontSize = {
-								order = 4,
-								type = "range",
-								min = 6, max = 22, step = 1,
-								name = L["Font Size"],
-								hidden = function() return DBM.ReleaseRevision > 7000 end
-							},
-							dbmFontOutline = {
-								order = 5,
-								type = "select",
-								name = L["Font Outline"],
-								values = {
-									["NONE"] = L["None"],
-									["OUTLINE"] = "OUTLINE",
-									["MONOCHROMEOUTLINE"] = "MONOCROMEOUTLINE",
-									["THICKOUTLINE"] = "THICKOUTLINE"
-								},
-								hidden = function() return DBM.ReleaseRevision > 7000 end
-							},
-							dbmIconSize = {
-								order = 6,
-								type = "range",
-								min = 0.1, max = 2, step = 0.1,
-								name = L["Icon Size"],
-							},
-							dbmIconXOffset = {
-								order = 7,
-								type = "range",
-								min = -10, max = 10, step = 1,
-								name = L["Icon X-Offset"],
-								set = function(info, value) E.db.addOnSkins[info[#info]] = value E:StaticPopup_Show("PRIVATE_RL") end -- dbm skin should probably be recoded to avoid a UI reload for this option to apply.
-							},
-							dbmTemplate = {
-								order = 8,
-								type = "select",
-								name = L["Template"],
-								values = backdropValues
-							},
-							DBMSkinHalf = {
-								order = 9,
-								type = "toggle",
-								name = L["DBM Half-bar Skin"]
-							}
-						}
-					},
-					waGroup = {
-						order = 6,
-						type = "group",
-						name = "WeakAuras",
-						get = function(info) return E.db.addOnSkins[info[#info]] end,
-						set = function(info, value)
-							E.db.addOnSkins[info[#info]] = value
-							E:StaticPopup_Show("PRIVATE_RL")
-						end,
-						disabled = function() return not AS:IsAddonLODorEnabled("WeakAuras") end,
-						hidden = WeakAuras and WeakAuras.IsCorrectVersion ~= nil or false,
-						args = {
-							weakAuraAuraBar = {
-								order = 1,
-								type = "toggle",
-								name = L["AuraBar Backdrop"]
-							},
-							weakAuraIconCooldown = {
-								order = 2,
-								type = "toggle",
-								name = L["Icon Cooldown"]
-							}
-						}
-					},
-					chatBarGroup = {
-						order = 7,
-						type = "group",
-						name = "ChatBar",
-						get = function(info) return E.db.addOnSkins[info[#info]] end,
-						set = function(info, value)
-							E.db.addOnSkins[info[#info]] = value
-							ChatBar_UpdateButtonOrientation()
-							ChatBar_UpdateButtons()
-						end,
-						disabled = function() return not AS:IsAddonLODorEnabled("ChatBar") end,
-						args = {
-							chatBarSize = {
-								order = 1,
-								type = "range",
-								min = 0, max = 60, step = 1,
-								name = "Button Size"
-							},
-							chatBarSpacing = {
-								order = 2,
-								type = "range",
-								min = 0, max = 60, step = 1,
-								name = "Button Spacing"
-							},
-							chatBarTextPoint = {
-								order = 3,
-								type = "select",
-								name = L["Text Position"],
-								values = positionValues
-							},
-							chatBarTextXOffset = {
-								order = 4,
-								type = "range",
-								min = -300, max = 300, step = 1,
-								name = L["Text xOffset"],
-								desc = L["Offset position for text."]
-							},
-							chatBarTextYOffset = {
-								order = 5,
-								type = "range",
-								min = -300, max = 300, step = 1,
-								name = L["Text yOffset"],
-								desc = L["Offset position for text."]
-							}
-						}
-					},
-					bwGroup = {
-						order = 8,
-						type = "group",
-						name = "BigWigs",
-						get = function(info) return E.db.addOnSkins[info[#info]] end,
-						set = function(info, value) E.db.addOnSkins[info[#info]] = value end,
-						disabled = function() return not AS:IsAddonLODorEnabled("BigWigs") end,
-						args = {
-							bigwigsBarHeight = {
-								order = 1,
-								type = "range",
-								min = 10, max = 40, step = 1,
-								name = "Bar Height"
-							},
-							bigwigsFontSize = {
-								order = 2,
-								type = "range",
-								min = 6, max = 22, step = 1,
-								name = L["Font Size"]
-							},
-							bigwigsFontOutline = {
-								order = 3,
-								type = "select",
-								name = L["Font Outline"],
-								values = {
-									["NONE"] = L["None"],
-									["OUTLINE"] = "OUTLINE",
-									["MONOCHROMEOUTLINE"] = "MONOCROMEOUTLINE",
-									["THICKOUTLINE"] = "THICKOUTLINE"
-								}
-							}
-						}
-					}
-				}
-			},
-			embed = {
-				order = 3,
-				type = "group",
-				name = "Embed Settings",
-				get = function(info) return E.db.addOnSkins.embed[info[#info]] end,
-				set = function(info, value)
-					E.db.addOnSkins.embed[info[#info]] = value
-					E:GetModule("EmbedSystem"):EmbedUpdate()
-				end,
-				args = {
-					desc = {
-						order = 1,
-						type = "description",
-						name = "Settings to control Embedded AddOns: Available Embeds: Omen | Skada | Recount ",
-					},
-					embedType = {
-						order = 2,
-						type = "select",
-						name = L["Embed Type"],
-						values = {
-							["DISABLE"] = L["Disable"],
-							["SINGLE"] = L["Single"],
-							["DOUBLE"] = L["Double"]
-						},
-					},
-					leftWindow = {
-						order = 3,
-						type = "select",
-						name = L["Left Panel"],
-						values = {
-							["Recount"] = "Recount",
-							["Omen"] = "Omen",
-							["Skada"] = "Skada",
-							["Details"] = "Details"
-						},
-						disabled = function() return E.db.addOnSkins.embed.embedType == "DISABLE" end
-					},
-					rightWindow = {
-						order = 4,
-						type = "select",
-						name = L["Right Panel"],
-						values = {
-							["Recount"] = "Recount",
-							["Omen"] = "Omen",
-							["Skada"] = "Skada",
-							["Details"] = "Details"
-						},
-						disabled = function() return E.db.addOnSkins.embed.embedType ~= "DOUBLE" end
-					},
-					leftWindowWidth = {
-						order = 5,
-						type = "range",
-						min = 100, max = 300, step = 1,
-						name = L["Left Window Width"]
-					},
-					hideChat = {
-						order = 6,
-						type = "select",
-						name = "Hide Chat Frame",
-						values = E:GetModule("EmbedSystem"):GetChatWindowInfo(),
-						disabled = function() return E.db.addOnSkins.embed.embedType == "DISABLE" end
-					},
-					rightChatPanel = {
-						order = 7,
-						type = "toggle",
-						name = "Embed into Right Chat Panel"
-					},
-					belowTopTab = {
-						order = 8,
-						type = "toggle",
-						name = "Embed Below Top Tab"
-					}
-				}
-			}
-		}
-	}
+	local options = ACH:Group(format("|cff1784d1E|cff3399d1l|cff4daed1v|cff66c3d1U|cff80d8d1I|r |cffffffff%s|r", L["AddOn Skins"]), nil, 50, "tree")
+	E.Options.args.addOnSkins = options
 
-	local target = options.args.skins.args
+	options.args.title = ACH:Description(GetAddOnMetadata(AddOnName, "Title"), 1, nil, nil, nil, nil, nil, "full")
+	options.args.title.dialogControl = "AddOnSkins_Title"
+	options.args.version = ACH:Header(format("%s %s", L["Version"], version), 2)
 
+	-- Skins
+	local skins = page(L["Skins"], 1, "82ccdd", "INV_Misc_Bag_08")
+	options.args.skins = skins
+	skins.args.addons = section(L["AddOns"], 1, L["Only the addons you have installed are listed here. Turn a skin off to see the original look of an addon."], function(info) return E.private.addOnSkins[info[#info]] end, function(info, value)
+		E.private.addOnSkins[info[#info]] = value
+		E:StaticPopup_Show("PRIVATE_RL")
+	end)
+
+	local target = skins.args.addons.args
 	for _, addonName in ipairs(addonList) do
 		AS:RegisterAddonOption(addonName, target)
 	end
 
+	local weakAurasHidden = WeakAuras and WeakAuras.IsCorrectVersion ~= nil or false
 	if target.WeakAuras then
-		target.WeakAuras.hidden = WeakAuras and WeakAuras.IsCorrectVersion ~= nil or false
+		target.WeakAuras.hidden = weakAurasHidden
 	end
 
-	E.Options.args.addOnSkins = options
+	-- Embed
+	local function embedDisabled() return E.db.addOnSkins.embed.embedType == "DISABLE" end
+	local embedValues = {Recount = "Recount", Omen = "Omen", Skada = "Skada", Details = "Details"}
+
+	local embed = page(L["Embed Settings"], 2, "78e08f", "INV_Misc_Note_01")
+	options.args.embed = embed
+	embed.args.general = section(L["General"], 1, L["Puts one or two damage or threat meters into a chat panel. Works with Details, Omen, Recount and Skada."], function(info) return E.db.addOnSkins.embed[info[#info]] end, function(info, value)
+		E.db.addOnSkins.embed[info[#info]] = value
+		EMB:EmbedUpdate()
+	end)
+
+	local embedArgs = embed.args.general.args
+	embedArgs.embedType = ACH:Select(L["Embed Type"], nil, 1, {DISABLE = L["Disable"], SINGLE = L["Single"], DOUBLE = L["Double"]})
+	embedArgs.hideChat = ACH:Select(L["Hide Chat Frame"], L["This chat window is hidden while the embedded addons are shown."], 2, EMB:GetChatWindowInfo(), nil, nil, nil, nil, embedDisabled)
+	embedArgs.panels = inlineGroup(L["Panels"], 3, nil, nil, embedDisabled)
+	embedArgs.panels.args.leftWindow = ACH:Select(L["Left Panel"], nil, 1, embedValues)
+	embedArgs.panels.args.rightWindow = ACH:Select(L["Right Panel"], nil, 2, embedValues, nil, nil, nil, nil, function() return E.db.addOnSkins.embed.embedType ~= "DOUBLE" end)
+	embedArgs.panels.args.leftWindowWidth = ACH:Range(L["Left Window Width"], nil, 3, {min = 100, max = 300, step = 1}, nil, nil, nil, function() return E.db.addOnSkins.embed.embedType ~= "DOUBLE" end)
+	embedArgs.position = inlineGroup(L["Position"], 4, nil, nil, embedDisabled)
+	embedArgs.position.args.rightChatPanel = ACH:Toggle(L["Embed into Right Chat Panel"], nil, 1)
+	embedArgs.position.args.belowTopTab = ACH:Toggle(L["Embed Below Top Tab"], nil, 2)
+	EMB:UpdateWidthRange()
+
+	-- Damage and threat meters
+	local meters = page(L["Damage Meters"], 3, "e55039", "Ability_DualWield")
+	options.args.meters = meters
+	meters.args.skadaGroup = meterOptions("Skada", "skada", 1, function() Skada:ApplySettings() end)
+	meters.args.recountGroup = meterOptions("Recount", "recount", 2, function(db)
+		Recount.MainWindow.header:SetTemplate(db.recountTitleTemplate, db.recountTitleTemplate == "Default" and db.recountTitleTemplateGloss or false)
+		Recount.MainWindow.backdrop:SetTemplate(db.recountTemplate, db.recountTemplate == "Default" and db.recountTemplateGloss or false)
+	end)
+	meters.args.omenGroup = meterOptions("Omen", "omen", 3, function(db)
+		Omen.Title:SetTemplate(db.omenTitleTemplate, db.omenTitleTemplate == "Default" and db.omenTitleTemplateGloss or false)
+		Omen.BarList:SetTemplate(db.omenTemplate, db.omenTemplate == "Default" and db.omenTemplateGloss or false)
+	end)
+
+	-- Boss mods
+	local function newDBM() return DBM and DBM.ReleaseRevision > 7000 end
+
+	local bossMods = page(L["Boss Mods"], 4, "f6b93b", "INV_Misc_Head_Dragon_01")
+	options.args.bossMods = bossMods
+	bossMods.args.dbmGroup = section("DBM", 1, format(L["Changes the look of the bars of %s."], "DBM"), getSetting, function(info, value)
+		setSetting(info, value)
+		if not DBM then return end
+
+		if DBM.ReleaseRevision >= 20220412000000 then -- 9.2.14
+			DBT:ApplyStyle()
+		else
+			DBM.Bars:ApplyStyle()
+		end
+		DBM.BossHealth:UpdateSettings()
+	end, notInstalled("DBM-Core"))
+
+	local dbmArgs = bossMods.args.dbmGroup.args
+	dbmArgs.dbmBarHeight = ACH:Range(L["Bar Height"], nil, 1, {min = 6, max = 60, step = 1}, nil, nil, nil, nil, newDBM)
+	dbmArgs.dbmBarTextYOffset = ACH:Range(L["Bar Text Y-Offset"], nil, 2, {min = -5, max = 10, step = 1}, nil, nil, nil, function() return not E.db.addOnSkins.DBMSkinHalf end)
+	dbmArgs.dbmFont = ACH:SharedMediaFont(L["Font"], nil, 3, nil, nil, nil, nil, newDBM)
+	dbmArgs.dbmFontSize = ACH:Range(L["Font Size"], nil, 4, fontSize, nil, nil, nil, nil, newDBM)
+	dbmArgs.dbmFontOutline = ACH:Select(L["Font Outline"], nil, 5, outlineValues, nil, nil, nil, nil, nil, newDBM)
+	dbmArgs.dbmIconSize = ACH:Range(L["Icon Size"], nil, 6, {min = 0.1, max = 2, step = 0.1})
+	dbmArgs.dbmIconXOffset = ACH:Range(L["Icon X-Offset"], nil, 7, {min = -10, max = 10, step = 1}, nil, nil, function(info, value) setSetting(info, value) E:StaticPopup_Show("PRIVATE_RL") end) -- dbm skin should probably be recoded to avoid a UI reload for this option to apply.
+	dbmArgs.dbmTemplate = ACH:Select(L["Template"], nil, 8, backdropValues)
+	dbmArgs.DBMSkinHalf = ACH:Toggle(L["DBM Half-bar Skin"], nil, 9)
+
+	bossMods.args.bwGroup = section("BigWigs", 2, format(L["Changes the look of the bars of %s."], "BigWigs"), getSetting, setSetting, notInstalled("BigWigs"))
+	local bwArgs = bossMods.args.bwGroup.args
+	bwArgs.bigwigsBarHeight = ACH:Range(L["Bar Height"], nil, 1, {min = 10, max = 40, step = 1})
+	bwArgs.bigwigsFontSize = ACH:Range(L["Font Size"], nil, 2, fontSize)
+	bwArgs.bigwigsFontOutline = ACH:Select(L["Font Outline"], nil, 3, outlineValues)
+
+	-- everything else
+	local misc = page(L["Misc Options"], 5, "a29bfe", "INV_Misc_Gear_01")
+	options.args.misc = misc
+	misc.args.waGroup = section("WeakAuras", 1, format(L["Changes the look of %s."], "WeakAuras"), getSetting, function(info, value)
+		setSetting(info, value)
+		E:StaticPopup_Show("PRIVATE_RL")
+	end, notInstalled("WeakAuras"), weakAurasHidden)
+	misc.args.waGroup.args.weakAuraAuraBar = ACH:Toggle(L["AuraBar Backdrop"], nil, 1)
+	misc.args.waGroup.args.weakAuraIconCooldown = ACH:Toggle(L["Icon Cooldown"], nil, 2)
+
+	misc.args.chatBarGroup = section("ChatBar", 2, format(L["Changes the look of %s."], "ChatBar"), getSetting, function(info, value)
+		setSetting(info, value)
+
+		if ChatBar_UpdateButtons then
+			ChatBar_UpdateButtonOrientation()
+			ChatBar_UpdateButtons()
+		end
+	end, notInstalled("ChatBar"))
+
+	local offset = {min = -300, max = 300, step = 1}
+	local chatBarArgs = misc.args.chatBarGroup.args
+	chatBarArgs.chatBarSize = ACH:Range(L["Button Size"], nil, 1, {min = 0, max = 60, step = 1})
+	chatBarArgs.chatBarSpacing = ACH:Range(L["Button Spacing"], nil, 2, {min = 0, max = 60, step = 1})
+	chatBarArgs.chatBarTextPoint = ACH:Select(L["Text Position"], nil, 3, positionValues)
+	chatBarArgs.chatBarTextXOffset = ACH:Range(L["Text xOffset"], L["Offset position for text."], 4, offset)
+	chatBarArgs.chatBarTextYOffset = ACH:Range(L["Text yOffset"], L["Offset position for text."], 5, offset)
+
+	-- Information
+	local information = page(L["Information"], 6, "ffffff", "INV_Misc_Book_09")
+	options.args.information = information
+	information.args.about = section(L["Information"], 1, L["Skins for other addons, so they look like ElvUI."])
+	information.args.about.args.issues = ACH:Input(L["Ticket Tracker"], nil, 1, nil, "full", function() return "https://github.com/Crumdidlyumshis/ElvUI_AddOnSkins/issues" end)
+	information.args.about.args.issues.focusSelect = true
 end
 
 function AS:Initialize()
