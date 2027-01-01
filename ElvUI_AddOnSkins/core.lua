@@ -113,6 +113,7 @@ local addonList = {
 	"RCLootCouncil",
 	"QDKP2_GUI",
 	"LootWonAlert",
+	"LootHistory",
 	"AwesomeCVar",
 	"ViragDevTool",
 }
