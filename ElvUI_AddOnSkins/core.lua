@@ -114,6 +114,7 @@ local addonList = {
 	"QDKP2_GUI",
 	"LootWonAlert",
 	"LootHistory",
+	"Ludwig",
 	"AwesomeCVar",
 	"ViragDevTool",
 }
@@ -303,6 +304,18 @@ local function getOptions()
 		AS:RegisterAddonOption(addonName, target)
 	end
 
+	local function setAll(value)
+		for _, addonName in ipairs(addonList) do
+			if AS:IsAddonLODorEnabled(addonName) then
+				E.private.addOnSkins[addonName] = value
+			end
+		end
+		E:StaticPopup_Show("PRIVATE_RL")
+	end
+	skins.args.addons.args.enableAll = ACH:Execute(L["Enable All"], nil, 1, function() setAll(true) end)
+	skins.args.addons.args.disableAll = ACH:Execute(L["Disable All"], nil, 2, function() setAll(false) end)
+	skins.args.addons.args.spacer = ACH:Spacer(3, "full")
+
 	local weakAurasHidden = WeakAuras and WeakAuras.IsCorrectVersion ~= nil or false
 	if target.WeakAuras then
 		target.WeakAuras.hidden = weakAurasHidden
@@ -329,6 +342,12 @@ local function getOptions()
 	embedArgs.position = inlineGroup(L["Position"], 4, nil, nil, embedDisabled)
 	embedArgs.position.args.rightChatPanel = ACH:Toggle(L["Embed into Right Chat Panel"], nil, 1)
 	embedArgs.position.args.belowTopTab = ACH:Toggle(L["Embed Below Top Tab"], nil, 2)
+	embedArgs.combat = inlineGroup(L["Combat"], 5, nil, nil, embedDisabled)
+	embedArgs.combat.args.combatOnly = ACH:Toggle(L["Only in Combat"], L["Shows the embedded addons when a fight starts and the chat again after it."], 1, nil, nil, nil, nil, function(_, value)
+		E.db.addOnSkins.embed.combatOnly = value
+		EMB:UpdateCombat()
+	end)
+	embedArgs.combat.args.combatDelay = ACH:Range(L["Hide Delay"], L["Seconds after the fight."], 2, {min = 0, max = 60, step = 1}, nil, nil, nil, function() return not E.db.addOnSkins.embed.combatOnly end)
 	EMB:UpdateWidthRange()
 
 	-- Damage and threat meters

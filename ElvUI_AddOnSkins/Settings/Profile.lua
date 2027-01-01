@@ -47,5 +47,7 @@ P.addOnSkins = {
 		leftWindowWidth = 203,
 		belowTopTab = false,
 		hideChat = "NONE",
+		combatOnly = false,
+		combatDelay = 10,
 	}
 }
