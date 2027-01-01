@@ -21,17 +21,17 @@ S:AddCallbackForAddon("RaidCooldowns", "RaidCooldowns", function()
 	local RaidCooldowns = LibStub("AceAddon-3.0"):GetAddon("RaidCooldowns", true)
 	if not RaidCooldowns then return end
 
-	local mod = RaidCooldowns:GetModule("Display", true)
-	if not mod then return end
+	local Display = RaidCooldowns:GetModule("Display", true)
+	if not Display then return end
 
-	if mod.db.profile.texture == "Smooth v2" and LibStub("LibSharedMedia-3.0"):Fetch("statusbar", mod.db.profile.texture) == "Interface\\TargetingFrame\\UI-StatusBar" then
-		mod.db.profile.texture = "Blizzard"
+	if Display.db.profile.texture == "Smooth v2" and LibStub("LibSharedMedia-3.0"):Fetch("statusbar", Display.db.profile.texture) == "Interface\\TargetingFrame\\UI-StatusBar" then
+		Display.db.profile.texture = "Blizzard"
 	end
-	if not mod.db.profile.fontFace then
-		mod.db.profile.fontFace = "PT Sans Narrow"
+	if not Display.db.profile.fontFace then
+		Display.db.profile.fontFace = "PT Sans Narrow"
 	end
 
-	mod.configOptions.args.display.args.height.max = 30
+	Display.configOptions.args.display.args.height.max = 30
 
 	local function onClick(self)
 		if not IsShiftKeyDown() or GetNumRaidMembers() == 0 then return end
@@ -80,9 +80,9 @@ S:AddCallbackForAddon("RaidCooldowns", "RaidCooldowns", function()
 		HookTimerGroup(RCDD_Anchor)
 	end
 
-	HookTimerGroup(mod)
+	HookTimerGroup(Display)
 
-	S:RawHook(mod, "NewBarGroup", function(self, ...)
+	S:RawHook(Display, "NewBarGroup", function(self, ...)
 		local list = S.hooks[self].NewBarGroup(self, ...)
 
 		list.button:SetBackdrop(nil)

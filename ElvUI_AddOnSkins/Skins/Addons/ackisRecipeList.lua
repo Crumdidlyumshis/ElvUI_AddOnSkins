@@ -14,8 +14,8 @@ local hooksecurefunc = hooksecurefunc
 S:AddCallbackForAddon("AckisRecipeList", "AckisRecipeList", function()
 	if not E.private.addOnSkins.AckisRecipeList then return end
 
-	local addon = LibStub("AceAddon-3.0"):GetAddon("Ackis Recipe List", true)
-	if not addon then return end
+	local ARL = LibStub("AceAddon-3.0"):GetAddon("Ackis Recipe List", true)
+	if not ARL then return end
 
 	local function HandleScrollBar(frame)
 		local UpButton, DownButton = frame:GetChildren()
@@ -67,15 +67,15 @@ S:AddCallbackForAddon("AckisRecipeList", "AckisRecipeList", function()
 		end)
 	end
 
-	S:HandleButton(addon.scan_button)
+	S:HandleButton(ARL.scan_button)
 
-	hooksecurefunc(addon, "TRADE_SKILL_SHOW", function(self)
+	hooksecurefunc(ARL, "TRADE_SKILL_SHOW", function(self)
 		if self.scan_button:GetParent() == TradeSkillFrame then
 			self.scan_button:SetFrameLevel(TradeSkillFrame:GetFrameLevel() + 10)
 		end
 	end)
 
-	S:SecureHook(addon, "Scan", function(self)
+	S:SecureHook(ARL, "Scan", function(self)
 		S:Unhook(self, "Scan")
 
 		local ARL_MainPanel = ARL_MainPanel
@@ -185,7 +185,7 @@ S:AddCallbackForAddon("AckisRecipeList", "AckisRecipeList", function()
 		ARL_MainPanel.sort_button.SetTextures = function(self)
 			local normal, pushed = self:GetNormalTexture(), self:GetPushedTexture()
 
-			if addon.db.profile.sorting == "Ascending" then
+			if ARL.db.profile.sorting == "Ascending" then
 				normal:SetRotation(3.14)
 				pushed:SetRotation(3.14)
 			else
