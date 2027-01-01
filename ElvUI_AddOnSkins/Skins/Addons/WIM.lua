@@ -306,8 +306,6 @@ S:AddCallbackForAddon("WIM", "WIM", function()
 		end)
 	end
 
-	TutorialFrameTop.Show = E.noop
-	TutorialFrameTop:Hide()
-	TutorialFrameBottom.Show = E.noop
-	TutorialFrameBottom:Hide()
+	TutorialFrameTop:Kill()
+	TutorialFrameBottom:Kill()
 end)

@@ -95,7 +95,34 @@ function EMB:EmbedUpdate()
 	if self:CheckEmbed("Details") then self:EmbedDetails() end
 end
 
+-- shows the embedded addons only while fighting
+function EMB:UpdateCombat(event)
+	local db = E.db.addOnSkins.embed
+	if not self.embedCreated or db.embedType == "DISABLE" then return end
+
+	if not db.combatOnly or event == "PLAYER_REGEN_DISABLED" or InCombatLockdown() then
+		self.mainFrame:Show()
+		self:UpdateSwitchButton()
+	else
+		E:Delay(db.combatDelay, function()
+			if db.combatOnly and not InCombatLockdown() then
+				self.mainFrame:Hide()
+				self:UpdateSwitchButton()
+			end
+		end)
+	end
+end
+
 function EMB:SetHooks()
+	local events = CreateFrame("Frame")
+	events:RegisterEvent("PLAYER_REGEN_DISABLED")
+	events:RegisterEvent("PLAYER_REGEN_ENABLED")
+	events:SetScript("OnEvent", function(_, event)
+		if E.db.addOnSkins.embed.combatOnly then
+			EMB:UpdateCombat(event)
+		end
+	end)
+
 	hooksecurefunc(E:GetModule("Chat"), "PositionChat", function(self, override)
 		if override then
 			EMB:EmbedUpdate()
@@ -280,6 +307,9 @@ function EMB:EmbedCreate()
 	self:SetHooks()
 	self:ToggleChatFrame(false)
 	self:EmbedUpdate()
+	if E.db.addOnSkins.embed.combatOnly then
+		self:UpdateCombat()
+	end
 end
 
 if AS:IsAddonLODorEnabled("Recount") then

@@ -10,8 +10,8 @@ if not AS:IsAddonLODorEnabled("EveryQuest") then return end
 S:AddCallbackForAddon("EveryQuest", "EveryQuest", function()
 	if not E.private.addOnSkins.EveryQuest then return end
 
-	local addon = LibStub("AceAddon-3.0"):GetAddon("EveryQuest", true)
-	if not addon then return end
+	local EveryQuest = LibStub("AceAddon-3.0"):GetAddon("EveryQuest", true)
+	if not EveryQuest then return end
 
 	EveryQuestFrame:StripTextures()
 	EveryQuestFrame:SetTemplate("Transparent")
@@ -40,31 +40,31 @@ S:AddCallbackForAddon("EveryQuest", "EveryQuest", function()
 
 	S:HandleCloseButton(EveryQuestFrameCloseButton, EveryQuestFrame)
 
-	S:HandleDropDownBox(addon.frames.Menu, 241)
-	addon.frames.Menu:Point("TOPRIGHT", -56, -22)
+	S:HandleDropDownBox(EveryQuest.frames.Menu, 241)
+	EveryQuest.frames.Menu:Point("TOPRIGHT", -56, -22)
 
 	EQ_MenuText:Point("RIGHT", EQ_MenuButton, "LEFT", -6, 0)
 
-	addon.frames.ShownTT:SetTemplate("Transparent")
-	addon.frames.ShownTT:Point("BOTTOMLEFT", EveryQuestFrame, "BOTTOMLEFT", 8, 8)
+	EveryQuest.frames.ShownTT:SetTemplate("Transparent")
+	EveryQuest.frames.ShownTT:Point("BOTTOMLEFT", EveryQuestFrame, "BOTTOMLEFT", 8, 8)
 
 	S:HandleButton(EveryQuestExitButton)
 	EveryQuestExitButton:ClearAllPoints()
 	EveryQuestExitButton:Point("BOTTOMRIGHT", -8, 8)
 	EveryQuestExitButton:Width(72)
 
-	S:HandleButton(addon.frames.Options)
-	addon.frames.Options:Point("TOPLEFT", addon.frames.Filters, "TOPRIGHT", 3, 0)
+	S:HandleButton(EveryQuest.frames.Options)
+	EveryQuest.frames.Options:Point("TOPLEFT", EveryQuest.frames.Filters, "TOPRIGHT", 3, 0)
 
-	S:HandleButton(addon.frames.Filters)
-	addon.frames.Filters:Point("BOTTOMLEFT", EveryQuestFrame, "BOTTOMLEFT", 135, 8)
+	S:HandleButton(EveryQuest.frames.Filters)
+	EveryQuest.frames.Filters:Point("BOTTOMLEFT", EveryQuestFrame, "BOTTOMLEFT", 135, 8)
 
-	S:HandleButton(addon.frames.Show)
-	addon.frames.Show:ClearAllPoints()
-	addon.frames.Show:Point("LEFT", QuestLogCount, "RIGHT", 8, -2)
-	addon.frames.Show:Size(50, 20)
+	S:HandleButton(EveryQuest.frames.Show)
+	EveryQuest.frames.Show:ClearAllPoints()
+	EveryQuest.frames.Show:Point("LEFT", QuestLogCount, "RIGHT", 8, -2)
+	EveryQuest.frames.Show:Size(50, 20)
 
-	hooksecurefunc(addon, "OnShow", function(self)
+	hooksecurefunc(EveryQuest, "OnShow", function(self)
 		if not self.dbpc.profile.posx and not self.dbpc.profile.posy then
 			EveryQuestFrame:ClearAllPoints()
 			EveryQuestFrame:Point("TOPLEFT", QuestLogFrame, "TOPRIGHT", 6, -12)

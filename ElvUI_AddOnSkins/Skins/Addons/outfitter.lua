@@ -162,8 +162,7 @@ S:AddCallbackForAddon("Outfitter", "Outfitter", function()
 		if hiddenTextures >= #self.BackgroundTextures then return end
 
 		for i = hiddenTextures + 1, #self.BackgroundTextures do
-			self.BackgroundTextures[i].Show = E.noop
-			self.BackgroundTextures[i]:Hide()
+			self.BackgroundTextures[i]:Kill()
 		end
 
 		hiddenTextures = #self.BackgroundTextures
@@ -363,8 +362,7 @@ S:AddCallbackForAddon("Outfitter", "Outfitter", function()
 
 		self.Title:Point("TOP", 0, -5)
 
-		self.TitleBackground.Show = E.noop
-		self.TitleBackground:Hide()
+		self.TitleBackground:Kill()
 	end)
 	hooksecurefunc(Outfitter.UIElementsLib._Tabs, "Construct", function(self, pFrame, pXOffset, pYOffset)
 		self.XOffset = (pXOffset or 0) + 15
@@ -383,12 +381,9 @@ S:AddCallbackForAddon("Outfitter", "Outfitter", function()
 		S:HandleCheckBox(self, true)
 	end)
 	hooksecurefunc(Outfitter.UIElementsLib._ExpandAllButton, "Construct", function(self)
-		self.TabLeft.Show = E.noop
-		self.TabMiddle.Show = E.noop
-		self.TabRight.Show = E.noop
-		self.TabLeft:Hide()
-		self.TabMiddle:Hide()
-		self.TabRight:Hide()
+		self.TabLeft:Kill()
+		self.TabMiddle:Kill()
+		self.TabRight:Kill()
 	end)
 	hooksecurefunc(Outfitter.UIElementsLib._PlainBorderedFrame, "Construct", function(self)
 		self:SetTemplate("Transparent")
@@ -428,8 +423,7 @@ S:AddCallbackForAddon("Outfitter", "Outfitter", function()
 	hooksecurefunc(Outfitter.UIElementsLib._PushButton, "Construct", function(self)
 		S:HandleButton(self, true)
 
-		self.HighlightTexture.Show = E.noop
-		self.HighlightTexture:Hide()
+		self.HighlightTexture:Kill()
 	end)
 	hooksecurefunc(Outfitter.UIElementsLib._ScrollingEditBox, "Construct", function(self)
 		self.BackgroundTextures:SetTemplate("Transparent")

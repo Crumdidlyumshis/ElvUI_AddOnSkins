@@ -3,13 +3,8 @@ local AS = E:GetModule("AddOnSkins")
 
 local ipairs = ipairs
 local select = select
-local floor = math.floor
 
 local EnumerateFrames = EnumerateFrames
-
-local function round(x)
-	return floor(x + 0.5)
-end
 
 function AS:GetObjectChildren(obj, childID, list)
 	if not obj then return end
@@ -32,14 +27,14 @@ function AS:FindChildFrameByPoint(parent, objType, point1, relativeTo, point2, x
 
 	local childPoint1, childParent, childPoint2, childX, childY
 
-	x = round(x)
-	y = round(y)
+	x = E:Round(x)
+	y = E:Round(y)
 
 	for id, child in ipairs({parent:GetChildren()}) do
 		if not child:GetName() and (not objType or (objType and child:IsObjectType(objType))) then
 			childPoint1, childParent, childPoint2, childX, childY = child:GetPoint()
-			childX = childX and round(childX) or 0
-			childY = childY and round(childY) or 0
+			childX = childX and E:Round(childX) or 0
+			childY = childY and E:Round(childY) or 0
 
 			if childPoint1 == point1
 			and childParent == relativeTo
@@ -56,13 +51,13 @@ end
 function AS:FindChildFrameBySize(parent, objType, width, height)
 	if not parent then return end
 
-	width = round(width)
-	height = round(height)
+	width = E:Round(width)
+	height = E:Round(height)
 
 	for id, child in ipairs({parent:GetChildren()}) do
 		if not child:GetName() then
 			if not objType or (objType and child:IsObjectType(objType)) then
-				if round(child:GetWidth()) == width and round(child:GetHeight()) == width and round(child:GetHeight()) == height then
+				if E:Round(child:GetWidth()) == width and E:Round(child:GetHeight()) == height then
 					return child, id
 				end
 			end
@@ -76,12 +71,12 @@ function AS:FindFrameBySizeChild(childTypes, width, height)
 	local singleChild = type(childTypes) == "string"
 	local obj = EnumerateFrames()
 
-	width = round(width)
-	height = round(height)
+	width = E:Round(width)
+	height = E:Round(height)
 
 	while obj do
 		if obj.IsObjectType and obj:IsObjectType("Frame") and (not (obj:GetName() and obj:GetParent())) then
-			if round(obj:GetWidth()) == width and round(obj:GetHeight()) == height then
+			if E:Round(obj:GetWidth()) == width and E:Round(obj:GetHeight()) == height then
 				local childs = {}
 
 				for _, child in pairs({obj:GetChildren()}) do
@@ -122,14 +117,14 @@ function AS:FindFrameByPoint(point1, relativeTo, point2, x, y, multipleFrames)
 	local childPoint1, childParent, childPoint2, childX, childY
 	local obj = EnumerateFrames()
 
-	x = round(x)
-	y = round(y)
+	x = E:Round(x)
+	y = E:Round(y)
 
 	while obj do
 		if obj.IsObjectType and obj:IsObjectType("Frame") and (not (obj:GetName() and obj:GetParent())) then
 			childPoint1, childParent, childPoint2, childX, childY = obj:GetPoint()
-			childX = childX and round(childX) or 0
-			childY = childY and round(childY) or 0
+			childX = childX and E:Round(childX) or 0
+			childY = childY and E:Round(childY) or 0
 
 			if childPoint1 == point1
 			and childParent == relativeTo

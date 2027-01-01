@@ -114,6 +114,7 @@ local addonList = {
 	"QDKP2_GUI",
 	"LootWonAlert",
 	"LootHistory",
+	"Ludwig",
 	"AwesomeCVar",
 	"ViragDevTool",
 }
@@ -295,13 +296,25 @@ local function getOptions()
 	options.args.skins = skins
 	skins.args.addons = section(L["AddOns"], 1, L["Only the addons you have installed are listed here. Turn a skin off to see the original look of an addon."], function(info) return E.private.addOnSkins[info[#info]] end, function(info, value)
 		E.private.addOnSkins[info[#info]] = value
-		E:StaticPopup_Show("PRIVATE_RL")
+		E.ShowPopup = true
 	end)
 
 	local target = skins.args.addons.args
 	for _, addonName in ipairs(addonList) do
 		AS:RegisterAddonOption(addonName, target)
 	end
+
+	local function setAll(value)
+		for _, addonName in ipairs(addonList) do
+			if AS:IsAddonLODorEnabled(addonName) then
+				E.private.addOnSkins[addonName] = value
+			end
+		end
+		E.ShowPopup = true
+	end
+	skins.args.addons.args.enableAll = ACH:Execute(L["Enable All"], nil, 1, function() setAll(true) end)
+	skins.args.addons.args.disableAll = ACH:Execute(L["Disable All"], nil, 2, function() setAll(false) end)
+	skins.args.addons.args.spacer = ACH:Spacer(3, "full")
 
 	local weakAurasHidden = WeakAuras and WeakAuras.IsCorrectVersion ~= nil or false
 	if target.WeakAuras then
@@ -329,6 +342,12 @@ local function getOptions()
 	embedArgs.position = inlineGroup(L["Position"], 4, nil, nil, embedDisabled)
 	embedArgs.position.args.rightChatPanel = ACH:Toggle(L["Embed into Right Chat Panel"], nil, 1)
 	embedArgs.position.args.belowTopTab = ACH:Toggle(L["Embed Below Top Tab"], nil, 2)
+	embedArgs.combat = inlineGroup(L["Combat"], 5, nil, nil, embedDisabled)
+	embedArgs.combat.args.combatOnly = ACH:Toggle(L["Only in Combat"], L["Shows the embedded addons when a fight starts and the chat again after it."], 1, nil, nil, nil, nil, function(_, value)
+		E.db.addOnSkins.embed.combatOnly = value
+		EMB:UpdateCombat()
+	end)
+	embedArgs.combat.args.combatDelay = ACH:Range(L["Hide Delay"], L["Seconds after the fight."], 2, {min = 0, max = 60, step = 1}, nil, nil, nil, function() return not E.db.addOnSkins.embed.combatOnly end)
 	EMB:UpdateWidthRange()
 
 	-- Damage and threat meters
@@ -368,7 +387,7 @@ local function getOptions()
 	dbmArgs.dbmFontSize = ACH:Range(L["Font Size"], nil, 4, fontSize, nil, nil, nil, nil, newDBM)
 	dbmArgs.dbmFontOutline = ACH:Select(L["Font Outline"], nil, 5, outlineValues, nil, nil, nil, nil, nil, newDBM)
 	dbmArgs.dbmIconSize = ACH:Range(L["Icon Size"], nil, 6, {min = 0.1, max = 2, step = 0.1})
-	dbmArgs.dbmIconXOffset = ACH:Range(L["Icon X-Offset"], nil, 7, {min = -10, max = 10, step = 1}, nil, nil, function(info, value) setSetting(info, value) E:StaticPopup_Show("PRIVATE_RL") end) -- dbm skin should probably be recoded to avoid a UI reload for this option to apply.
+	dbmArgs.dbmIconXOffset = ACH:Range(L["Icon X-Offset"], nil, 7, {min = -10, max = 10, step = 1}, nil, nil, function(info, value) setSetting(info, value) E.ShowPopup = true end) -- dbm skin should probably be recoded to avoid a UI reload for this option to apply.
 	dbmArgs.dbmTemplate = ACH:Select(L["Template"], nil, 8, backdropValues)
 	dbmArgs.DBMSkinHalf = ACH:Toggle(L["DBM Half-bar Skin"], nil, 9)
 
@@ -383,7 +402,7 @@ local function getOptions()
 	options.args.misc = misc
 	misc.args.waGroup = section("WeakAuras", 1, format(L["Changes the look of %s."], "WeakAuras"), getSetting, function(info, value)
 		setSetting(info, value)
-		E:StaticPopup_Show("PRIVATE_RL")
+		E.ShowPopup = true
 	end, notInstalled("WeakAuras"), weakAurasHidden)
 	misc.args.waGroup.args.weakAuraAuraBar = ACH:Toggle(L["AuraBar Backdrop"], nil, 1)
 	misc.args.waGroup.args.weakAuraIconCooldown = ACH:Toggle(L["Icon Cooldown"], nil, 2)

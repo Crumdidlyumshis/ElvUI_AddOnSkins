@@ -97,8 +97,7 @@ S:AddCallbackForAddon("TotemTimers", "TotemTimers", function()
 	hooksecurefunc(XiTimers, "new", function(self)
 		for _, bar in ipairs(self.timers[#self.timers].timerbars) do
 			bar:SetTemplate("Default")
-			bar.background.Show = E.noop
-			bar.background:Hide()
+			bar.background:Kill()
 		end
 	end)
 end)

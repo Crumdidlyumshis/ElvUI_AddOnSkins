@@ -14,8 +14,8 @@ local hooksecurefunc = hooksecurefunc
 S:AddCallbackForAddon("AckisRecipeList", "AckisRecipeList", function()
 	if not E.private.addOnSkins.AckisRecipeList then return end
 
-	local addon = LibStub("AceAddon-3.0"):GetAddon("Ackis Recipe List", true)
-	if not addon then return end
+	local ARL = LibStub("AceAddon-3.0"):GetAddon("Ackis Recipe List", true)
+	if not ARL then return end
 
 	local function HandleScrollBar(frame)
 		local UpButton, DownButton = frame:GetChildren()
@@ -67,15 +67,15 @@ S:AddCallbackForAddon("AckisRecipeList", "AckisRecipeList", function()
 		end)
 	end
 
-	S:HandleButton(addon.scan_button)
+	S:HandleButton(ARL.scan_button)
 
-	hooksecurefunc(addon, "TRADE_SKILL_SHOW", function(self)
+	hooksecurefunc(ARL, "TRADE_SKILL_SHOW", function(self)
 		if self.scan_button:GetParent() == TradeSkillFrame then
 			self.scan_button:SetFrameLevel(TradeSkillFrame:GetFrameLevel() + 10)
 		end
 	end)
 
-	S:SecureHook(addon, "Scan", function(self)
+	S:SecureHook(ARL, "Scan", function(self)
 		S:Unhook(self, "Scan")
 
 		local ARL_MainPanel = ARL_MainPanel
@@ -101,15 +101,10 @@ S:AddCallbackForAddon("AckisRecipeList", "AckisRecipeList", function()
 
 		ARL_MainPanel.title_bar:Hide()
 
-		ARL_MainPanel.top_left:Hide()
-		ARL_MainPanel.top_right:Hide()
-		ARL_MainPanel.bottom_left:Hide()
-		ARL_MainPanel.bottom_right:Hide()
-
-		ARL_MainPanel.top_left.Show = E.noop
-		ARL_MainPanel.top_right.Show = E.noop
-		ARL_MainPanel.bottom_left.Show = E.noop
-		ARL_MainPanel.bottom_right.Show = E.noop
+		ARL_MainPanel.top_left:Kill()
+		ARL_MainPanel.top_right:Kill()
+		ARL_MainPanel.bottom_left:Kill()
+		ARL_MainPanel.bottom_right:Kill()
 
 		ARL_MainPanel.prof_button:SetTemplate()
 		ARL_MainPanel.prof_button:Size(32)
@@ -185,7 +180,7 @@ S:AddCallbackForAddon("AckisRecipeList", "AckisRecipeList", function()
 		ARL_MainPanel.sort_button.SetTextures = function(self)
 			local normal, pushed = self:GetNormalTexture(), self:GetPushedTexture()
 
-			if addon.db.profile.sorting == "Ascending" then
+			if ARL.db.profile.sorting == "Ascending" then
 				normal:SetRotation(3.14)
 				pushed:SetRotation(3.14)
 			else

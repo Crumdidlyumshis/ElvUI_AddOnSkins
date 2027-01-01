@@ -10,12 +10,12 @@ if not AS:IsAddonLODorEnabled("oRA3") then return end
 S:AddCallbackForAddon("oRA3", "oRA3", function()
 	if not E.private.addOnSkins.oRA3 then return end
 
-	local addon = LibStub("AceAddon-3.0"):GetAddon("oRA3", true)
-	if not addon then return end
+	local oRA3 = LibStub("AceAddon-3.0"):GetAddon("oRA3", true)
+	if not oRA3 then return end
 
 	AS:SkinLibrary("LibCandyBar-3.0")
 
-	S:SecureHook(addon, "ToggleFrame", function(self)
+	S:SecureHook(oRA3, "ToggleFrame", function(self)
 		S:Unhook(self, "ToggleFrame")
 
 		oRA3Frame:StripTextures(true)
@@ -63,7 +63,7 @@ S:AddCallbackForAddon("oRA3", "oRA3", function()
 		oRA3FrameTab5:Point("TOPLEFT", oRA3FrameTab4, "TOPRIGHT", -15, 0)
 	end)
 
-	hooksecurefunc(addon, "CreateScrollEntry", function(self, header)
+	hooksecurefunc(oRA3, "CreateScrollEntry", function(self, header)
 		if header.inSkinned then return end
 
 		header:DisableDrawLayer("BACKGROUND")
@@ -76,7 +76,7 @@ S:AddCallbackForAddon("oRA3", "oRA3", function()
 		header.isSkinned = true
 	end)
 
-	local tanks = addon:GetModule("Tanks", true)
+	local tanks = oRA3:GetModule("Tanks", true)
 	if tanks then
 		S:SecureHook(tanks, "CreateFrame", function(self)
 			S:Unhook(self, "CreateFrame")
@@ -112,10 +112,10 @@ S:AddCallbackForAddon("oRA3", "oRA3", function()
 		end)
 	end
 
-	local readycheck = addon:GetModule("ReadyCheck", true)
+	local readycheck = oRA3:GetModule("ReadyCheck", true)
 	if readycheck then
 		S:SecureHook(readycheck, "READY_CHECK", function(self)
-			if not (addon:IsPromoted() and self.db.profile.gui) then return end
+			if not (oRA3:IsPromoted() and self.db.profile.gui) then return end
 
 			S:Unhook(self, "READY_CHECK")
 

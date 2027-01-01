@@ -216,7 +216,7 @@ S:AddCallbackForAddon("Examiner", "Examiner", function()
 				button.slot:Hide()
 				button.rankBorder:Hide()
 
-				button.rank:SetFont(E.LSM:Fetch("font", E.db.general.font), 12, "OUTLINE")
+				button.rank:FontTemplate(nil, 12, "OUTLINE")
 			end
 
 			S:HandleScrollBar(ExaminerTalentsScrollChildScrollBar)

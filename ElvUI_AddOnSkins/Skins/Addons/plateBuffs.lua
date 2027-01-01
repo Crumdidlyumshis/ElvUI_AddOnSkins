@@ -14,13 +14,13 @@ local hooksecurefunc = hooksecurefunc
 S:AddCallbackForAddon("PlateBuffs", "PlateBuffs", function()
 	if not E.private.addOnSkins.PlateBuffs then return end
 
-	local core = LibStub("AceAddon-3.0"):GetAddon("PlateBuffs", true)
-	if not core then return end
+	local PlateBuffs = LibStub("AceAddon-3.0"):GetAddon("PlateBuffs", true)
+	if not PlateBuffs then return end
 
 	local NP = E:GetModule("NamePlates")
 
-	local buffBars = core.buffBars
-	local buffFrames = core.buffFrames
+	local buffBars = PlateBuffs.buffBars
+	local buffFrames = PlateBuffs.buffFrames
 
 	local function StyleAuraIcon(frame)
 		if not frame.isSkinned then
@@ -43,7 +43,7 @@ S:AddCallbackForAddon("PlateBuffs", "PlateBuffs", function()
 		end
 	end
 
-	hooksecurefunc(core, "BuildBuffFrame", function(self, plate)
+	hooksecurefunc(PlateBuffs, "BuildBuffFrame", function(self, plate)
 		local total = 1
 		if buffFrames[plate][total] then
 			StyleAuraIcon(buffFrames[plate][total])
