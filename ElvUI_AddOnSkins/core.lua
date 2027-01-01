@@ -296,7 +296,7 @@ local function getOptions()
 	options.args.skins = skins
 	skins.args.addons = section(L["AddOns"], 1, L["Only the addons you have installed are listed here. Turn a skin off to see the original look of an addon."], function(info) return E.private.addOnSkins[info[#info]] end, function(info, value)
 		E.private.addOnSkins[info[#info]] = value
-		E:StaticPopup_Show("PRIVATE_RL")
+		E.ShowPopup = true
 	end)
 
 	local target = skins.args.addons.args
@@ -310,7 +310,7 @@ local function getOptions()
 				E.private.addOnSkins[addonName] = value
 			end
 		end
-		E:StaticPopup_Show("PRIVATE_RL")
+		E.ShowPopup = true
 	end
 	skins.args.addons.args.enableAll = ACH:Execute(L["Enable All"], nil, 1, function() setAll(true) end)
 	skins.args.addons.args.disableAll = ACH:Execute(L["Disable All"], nil, 2, function() setAll(false) end)
@@ -387,7 +387,7 @@ local function getOptions()
 	dbmArgs.dbmFontSize = ACH:Range(L["Font Size"], nil, 4, fontSize, nil, nil, nil, nil, newDBM)
 	dbmArgs.dbmFontOutline = ACH:Select(L["Font Outline"], nil, 5, outlineValues, nil, nil, nil, nil, nil, newDBM)
 	dbmArgs.dbmIconSize = ACH:Range(L["Icon Size"], nil, 6, {min = 0.1, max = 2, step = 0.1})
-	dbmArgs.dbmIconXOffset = ACH:Range(L["Icon X-Offset"], nil, 7, {min = -10, max = 10, step = 1}, nil, nil, function(info, value) setSetting(info, value) E:StaticPopup_Show("PRIVATE_RL") end) -- dbm skin should probably be recoded to avoid a UI reload for this option to apply.
+	dbmArgs.dbmIconXOffset = ACH:Range(L["Icon X-Offset"], nil, 7, {min = -10, max = 10, step = 1}, nil, nil, function(info, value) setSetting(info, value) E.ShowPopup = true end) -- dbm skin should probably be recoded to avoid a UI reload for this option to apply.
 	dbmArgs.dbmTemplate = ACH:Select(L["Template"], nil, 8, backdropValues)
 	dbmArgs.DBMSkinHalf = ACH:Toggle(L["DBM Half-bar Skin"], nil, 9)
 
@@ -402,7 +402,7 @@ local function getOptions()
 	options.args.misc = misc
 	misc.args.waGroup = section("WeakAuras", 1, format(L["Changes the look of %s."], "WeakAuras"), getSetting, function(info, value)
 		setSetting(info, value)
-		E:StaticPopup_Show("PRIVATE_RL")
+		E.ShowPopup = true
 	end, notInstalled("WeakAuras"), weakAurasHidden)
 	misc.args.waGroup.args.weakAuraAuraBar = ACH:Toggle(L["AuraBar Backdrop"], nil, 1)
 	misc.args.waGroup.args.weakAuraIconCooldown = ACH:Toggle(L["Icon Cooldown"], nil, 2)
