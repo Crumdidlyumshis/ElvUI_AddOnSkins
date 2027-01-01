@@ -155,7 +155,7 @@ S:AddCallbackForAddon("Talented", "Talented", function()
 			button.texture:SetTexCoord(unpack(E.TexCoords))
 			button.texture:SetDrawLayer("ARTWORK")
 
-			button.rank:SetFont(E.LSM:Fetch("font", E.db["general"].font), 12, "OUTLINE")
+			button.rank:FontTemplate(nil, 12, "OUTLINE")
 			button.rank:Point("CENTER", button, "BOTTOMRIGHT", 2, 0)
 			button.rank.texture:Kill()
 
@@ -169,7 +169,7 @@ S:AddCallbackForAddon("Talented", "Talented", function()
 		local target = S.hooks[self].GetButtonTarget(self, button)
 
 		if not target.isSkinned then
-			target:SetFont(E.LSM:Fetch("font", E.db["general"].font), 12, "OUTLINE")
+			target:FontTemplate(nil, 12, "OUTLINE")
 			target:Point("CENTER", button, "TOPRIGHT", 2, 0)
 			target.texture:Kill()
 

@@ -326,6 +326,5 @@ S:AddCallbackForAddon("PowerAuras", "PowerAuras", function()
 
 	PowaBuffTimerCentsButton:Size(25)
 
-	PowaAuthorText.Show = E.noop
-	PowaAuthorText:Hide()
+	PowaAuthorText:Kill()
 end)

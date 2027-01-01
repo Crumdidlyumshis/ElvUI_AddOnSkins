@@ -101,15 +101,10 @@ S:AddCallbackForAddon("AckisRecipeList", "AckisRecipeList", function()
 
 		ARL_MainPanel.title_bar:Hide()
 
-		ARL_MainPanel.top_left:Hide()
-		ARL_MainPanel.top_right:Hide()
-		ARL_MainPanel.bottom_left:Hide()
-		ARL_MainPanel.bottom_right:Hide()
-
-		ARL_MainPanel.top_left.Show = E.noop
-		ARL_MainPanel.top_right.Show = E.noop
-		ARL_MainPanel.bottom_left.Show = E.noop
-		ARL_MainPanel.bottom_right.Show = E.noop
+		ARL_MainPanel.top_left:Kill()
+		ARL_MainPanel.top_right:Kill()
+		ARL_MainPanel.bottom_left:Kill()
+		ARL_MainPanel.bottom_right:Kill()
 
 		ARL_MainPanel.prof_button:SetTemplate()
 		ARL_MainPanel.prof_button:Size(32)
