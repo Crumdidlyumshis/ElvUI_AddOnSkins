@@ -1,0 +1,148 @@
+local E, L, V, P, G = unpack(ElvUI)
+local AS = E:GetModule('AddOnSkins')
+local S = E:GetModule('Skins')
+
+local _G = _G
+local type = type
+local next = next
+local ipairs = ipairs
+local strfind = strfind
+local strlower = strlower
+local hooksecurefunc = hooksecurefunc
+
+-- The pages addons add to the Interface options. Most of them use the same Blizzard templates,
+-- these are found by their textures, so what has a skin already is left alone.
+
+local function HasTexture(texture, pattern)
+	local path = texture and texture.GetTexture and texture:GetTexture()
+	return type(path) == 'string' and strfind(strlower(path), pattern) ~= nil
+end
+
+local function FindTexture(frame, pattern)
+	for _, region in next, { frame:GetRegions() } do
+		if HasTexture(region, pattern) then
+			return true
+		end
+	end
+end
+
+local function HasBackdrop(frame, key, pattern)
+	local backdrop = frame:GetBackdrop()
+	local path = backdrop and backdrop[key]
+	return type(path) == 'string' and strfind(strlower(path), pattern) ~= nil
+end
+
+local function SkinButton(button)
+	local normal = button:GetNormalTexture()
+	if HasTexture(normal, 'ui%-panel%-minimizebutton') then
+		S:HandleCloseButton(button)
+	elseif FindTexture(button, 'ui%-panel%-button') or FindTexture(button, 'ui%-dialogbox%-button') then
+		S:HandleButton(button)
+	end
+end
+
+local function SkinCheckButton(button)
+	local normal = button:GetNormalTexture()
+	if HasTexture(normal, 'ui%-checkbox') then
+		S:HandleCheckBox(button)
+	elseif HasTexture(normal, 'ui%-radiobutton') then
+		S:HandleRadioButton(button)
+	end
+end
+
+local function SkinEditBox(editBox)
+	if editBox.backdrop then return end
+
+	local found
+	for _, region in next, { editBox:GetRegions() } do
+		if HasTexture(region, 'common%-input%-border') or HasTexture(region, 'ui%-chatinputborder') then
+			region:Kill()
+			found = true
+		end
+	end
+
+	if found then
+		S:HandleEditBox(editBox)
+	end
+end
+
+local function SkinSlider(slider)
+	if slider.backdrop then return end
+
+	local name = slider:GetName()
+	local up = slider.ScrollUpButton or (name and _G[name..'ScrollUpButton'])
+	if not up and slider:GetOrientation() == 'VERTICAL' then -- a scroll bar without names
+		for _, child in next, { slider:GetChildren() } do
+			if child:IsObjectType('Button') then
+				local normal = child:GetNormalTexture()
+				if HasTexture(normal, 'scrollupbutton') then
+					slider.ScrollUpButton, up = child, child
+				elseif HasTexture(normal, 'scrolldownbutton') then
+					slider.ScrollDownButton = child
+				end
+			end
+		end
+	end
+
+	if up then
+		S:HandleScrollBar(slider)
+	elseif HasBackdrop(slider, 'bgFile', 'ui%-sliderbar%-background') then
+		S:HandleSliderFrame(slider)
+	end
+end
+
+local function SkinFrame(frame)
+	if frame.backdrop then return end
+
+	local name = frame:GetName()
+	local middle = frame.Middle or (name and _G[name..'Middle'])
+	if HasTexture(middle, 'charactercreate%-labelframe') then
+		S:HandleDropDownBox(frame, middle:GetWidth() + 50)
+	elseif HasBackdrop(frame, 'edgeFile', 'ui%-tooltip%-border') then
+		frame:SetTemplate('Transparent')
+	end
+end
+
+local skinTypes = {
+	Button = SkinButton,
+	CheckButton = SkinCheckButton,
+	EditBox = SkinEditBox,
+	Slider = SkinSlider,
+	Frame = SkinFrame
+}
+
+local function SkinChildren(frame)
+	for _, child in next, { frame:GetChildren() } do
+		if not child.obj then -- AceGUI widgets have their own skin
+			local skin = skinTypes[child:GetObjectType()]
+			if skin then
+				skin(child)
+			end
+
+			SkinChildren(child)
+		end
+	end
+end
+
+local function IsAddOnPage(panel)
+	for _, page in ipairs(_G.INTERFACEOPTIONS_ADDONCATEGORIES) do
+		if page == panel then
+			return true
+		end
+	end
+end
+
+function AS:SkinOptionsPage(panel)
+	if panel.obj or not IsAddOnPage(panel) then return end
+
+	SkinChildren(panel)
+	E:Delay(0.05, SkinChildren, panel) -- some pages are only filled after they are shown
+end
+
+S:AddCallback('AddOnSkins_InterfaceOptions', function()
+	if not E.private.addOnSkins.InterfaceOptions then return end
+
+	hooksecurefunc('InterfaceOptionsList_DisplayPanel', function(panel)
+		AS:SkinOptionsPage(panel)
+	end)
+end)

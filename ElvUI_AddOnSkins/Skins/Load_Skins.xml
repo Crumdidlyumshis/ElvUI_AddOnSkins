@@ -2,5 +2,6 @@
 	<Script file="Utils.lua"/>
 	<Script file="Libs.lua"/>
 	<Script file="Skins.lua"/>
+	<Script file="InterfaceOptions.lua"/>
 	<Include file="Addons\Load_Addons.xml"/>
 </Ui>

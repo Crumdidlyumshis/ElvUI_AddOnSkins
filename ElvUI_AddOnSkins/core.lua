@@ -153,6 +153,8 @@ do
 	for _, addonName in ipairs(addonList) do
 		V.addOnSkins[addonName] = true
 	end
+
+	V.addOnSkins.InterfaceOptions = true -- not an addon, the pages of all addons there
 end
 
 function AS:IsAddonEnabled(addon)
@@ -311,11 +313,13 @@ local function getOptions()
 				E.private.addOnSkins[addonName] = value
 			end
 		end
+		E.private.addOnSkins.InterfaceOptions = value
 		E.ShowPopup = true
 	end
 	skins.args.addons.args.enableAll = ACH:Execute(L["Enable All"], nil, 1, function() setAll(true) end)
 	skins.args.addons.args.disableAll = ACH:Execute(L["Disable All"], nil, 2, function() setAll(false) end)
 	skins.args.addons.args.spacer = ACH:Spacer(3, "full")
+	target.InterfaceOptions = ACH:Toggle(L["Addon Options Pages"], L["The pages of other addons in the Interface options of the game."], 4)
 
 	local weakAurasHidden = WeakAuras and WeakAuras.IsCorrectVersion ~= nil or false
 	if target.WeakAuras then
