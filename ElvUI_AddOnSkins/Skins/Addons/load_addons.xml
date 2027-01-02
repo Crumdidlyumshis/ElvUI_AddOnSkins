@@ -104,4 +104,5 @@
 	<Script file="RaidBrowser.lua"/>
 	<Script file="AwesomeCVar.lua"/>
 	<Script file="ViragDevTool.lua"/>
+	<Script file="BattlegroundTargets.lua"/>
 </Ui>

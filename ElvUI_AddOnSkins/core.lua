@@ -119,6 +119,7 @@ local addonList = {
 	'RaidBrowser',
 	'AwesomeCVar',
 	'ViragDevTool',
+	'BattlegroundTargets',
 }
 local addonAlias = {
 	['DBM'] = 'DBM-Core',
