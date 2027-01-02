@@ -171,10 +171,21 @@ function AS:IsAddonLODorEnabled(addon)
 	return self.addons[lower(addonAlias[addon] or addon)] ~= nil
 end
 
+-- skins which are new since the last release, the Whats New button of ElvUI looks for the icon
+local whatsNew = {
+	BattlegroundTargets = true,
+	LuxShoulderCam = true,
+	RaidBrowser = true
+}
+
+local function MarkNew(name) -- the icon goes last to keep the list sorted
+	return E.NewSign and name..' '..E.NewSign or name
+end
+
 function AS:RegisterAddonOption(addonName, options)
 	if not self:IsAddonLODorEnabled(addonName) then return end
 
-	options[addonName] = ACH:Toggle(addonName, L["TOGGLESKIN_DESC"])
+	options[addonName] = ACH:Toggle(whatsNew[addonName] and MarkNew(addonName) or addonName, L["TOGGLESKIN_DESC"])
 end
 
 do -- the title on top, a label with big centered text
@@ -321,7 +332,7 @@ local function getOptions()
 	skins.args.addons.args.enableAll = ACH:Execute(L["Enable All"], nil, 1, function() setAll(true) end)
 	skins.args.addons.args.disableAll = ACH:Execute(L["Disable All"], nil, 2, function() setAll(false) end)
 	skins.args.addons.args.spacer = ACH:Spacer(3, 'full')
-	target.InterfaceOptions = ACH:Toggle(L["Addon Options Pages"], L["The pages of other addons in the Interface options of the game."], 4)
+	target.InterfaceOptions = ACH:Toggle(MarkNew(L["Addon Options Pages"]), L["The pages of other addons in the Interface options of the game."], 4)
 
 	local weakAurasHidden = WeakAuras and WeakAuras.IsCorrectVersion ~= nil or false
 	if target.WeakAuras then
