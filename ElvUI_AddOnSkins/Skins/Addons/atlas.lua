@@ -1,21 +1,21 @@
 local E, L, V, P, G = unpack(ElvUI)
-local S = E:GetModule("Skins")
-local AS = E:GetModule("AddOnSkins")
+local S = E:GetModule('Skins')
+local AS = E:GetModule('AddOnSkins')
 
-if not AS:IsAddonLODorEnabled("Atlas") then return end
+if not AS:IsAddonLODorEnabled('Atlas') then return end
 
 -- Atlas 1.18.1
 
-S:AddCallbackForAddon("Atlas", "Atlas", function()
+S:AddCallbackForAddon('Atlas', 'Atlas', function()
 	if not E.private.addOnSkins.Atlas then return end
 
 	AtlasFrame:StripTextures()
-	AtlasFrame:SetTemplate("Transparent")
+	AtlasFrame:SetTemplate('Transparent')
 	AtlasFrame:SetClampRectInsets(0, 0, 0, 0)
 
 	S:HandleCloseButton(AtlasFrameCloseButton, AtlasFrame)
 
-	AtlasFrameLockButton:Point("RIGHT", AtlasFrameCloseButton, "LEFT", 12, -1)
+	AtlasFrameLockButton:Point('RIGHT', AtlasFrameCloseButton, 'LEFT', 12, -1)
 	AtlasFrameLockButton:SetHitRectInsets(6, 6, 6, 6)
 
 	AtlasLockNorm:SetInside(AtlasFrameLockButton, 10, 10)
@@ -23,10 +23,10 @@ S:AddCallbackForAddon("Atlas", "Atlas", function()
 	AtlasLockNorm:SetTexCoord(.36, .65, .32, .73)
 	AtlasLockPush:SetTexCoord(.36, .60, .38, .76)
 
-	AtlasMap:SetDrawLayer("ARTWORK")
+	AtlasMap:SetDrawLayer('ARTWORK')
 	AtlasMap:CreateBackdrop()
 
-	hooksecurefunc("Atlas_UpdateLock", function()
+	hooksecurefunc('Atlas_UpdateLock', function()
 		AtlasLockNorm:SetDesaturated(true)
 		AtlasLockPush:SetDesaturated(true)
 	end)
@@ -45,12 +45,12 @@ S:AddCallbackForAddon("Atlas", "Atlas", function()
 
 	S:HandleScrollBar(AtlasScrollBarScrollBar)
 
-	AtlasFrameDropDownType:Point("TOPLEFT", 24, -40)
-	AtlasFrameDropDown:Point("LEFT", AtlasFrameDropDownType, "RIGHT", 2, 0)
+	AtlasFrameDropDownType:Point('TOPLEFT', 24, -40)
+	AtlasFrameDropDown:Point('LEFT', AtlasFrameDropDownType, 'RIGHT', 2, 0)
 
-	AtlasFrameOptionsButton:Point("TOPRIGHT", -14, -43)
+	AtlasFrameOptionsButton:Point('TOPRIGHT', -14, -43)
 
-	AtlasMap:Point("TOPLEFT", 15, -74)
+	AtlasMap:Point('TOPLEFT', 15, -74)
 	AtlasMap.ClearAllPoints = E.noop
 	AtlasMap.SetPoint = E.noop
 
@@ -58,13 +58,13 @@ S:AddCallbackForAddon("Atlas", "Atlas", function()
 	AtlasSearchButton:Height(24)
 	AtlasSearchClearButton:Size(62, 24)
 
-	AtlasSearchEditBox:Point("BOTTOMRIGHT", -152, 15)
-	AtlasSwitchButton:Point("RIGHT", AtlasSearchEditBox, "LEFT", -4, 0)
-	AtlasSearchButton:Point("LEFT", AtlasSearchEditBox, "RIGHT", 4, 0)
-	AtlasSearchClearButton:Point("LEFT", AtlasSearchButton, "RIGHT", 3, 0)
+	AtlasSearchEditBox:Point('BOTTOMRIGHT', -152, 15)
+	AtlasSwitchButton:Point('RIGHT', AtlasSearchEditBox, 'LEFT', -4, 0)
+	AtlasSearchButton:Point('LEFT', AtlasSearchEditBox, 'RIGHT', 4, 0)
+	AtlasSearchClearButton:Point('LEFT', AtlasSearchButton, 'RIGHT', 3, 0)
 
-	AtlasScrollBarScrollBar:Point("TOPLEFT", AtlasScrollBar, "TOPRIGHT", 8, -16)
-	AtlasScrollBarScrollBar:Point("BOTTOMLEFT", AtlasScrollBar, "BOTTOMRIGHT", 8, 16)
+	AtlasScrollBarScrollBar:Point('TOPLEFT', AtlasScrollBar, 'TOPRIGHT', 8, -16)
+	AtlasScrollBarScrollBar:Point('BOTTOMLEFT', AtlasScrollBar, 'BOTTOMRIGHT', 8, 16)
 
 	-- options
 	S:HandleCheckBox(AtlasOptionsFrameToggleButton)

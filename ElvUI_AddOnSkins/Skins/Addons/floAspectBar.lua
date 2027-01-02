@@ -1,8 +1,8 @@
 local E, L, V, P, G = unpack(ElvUI)
-local S = E:GetModule("Skins")
-local AS = E:GetModule("AddOnSkins")
+local S = E:GetModule('Skins')
+local AS = E:GetModule('AddOnSkins')
 
-if not AS:IsAddonLODorEnabled("FloAspectBar") then return end
+if not AS:IsAddonLODorEnabled('FloAspectBar') then return end
 
 local _G = _G
 local unpack = unpack
@@ -10,18 +10,18 @@ local unpack = unpack
 -- FloAspectBar 3.3.0.16
 -- https://www.curseforge.com/wow/addons/flo-aspect-bar/files/399320
 
-S:AddCallbackForAddon("FloAspectBar", "FloAspectBar", function()
+S:AddCallbackForAddon('FloAspectBar', 'FloAspectBar', function()
 	if not E.private.addOnSkins.FloAspectBar then return end
 
-	if E.myclass ~= "HUNTER" then return end
+	if E.myclass ~= 'HUNTER' then return end
 
-	local AB = E:GetModule("ActionBars")
+	local AB = E:GetModule('ActionBars')
 
-	if not S:IsHooked("FloLib_ShowBorders") then
-		S:RawHook("FloLib_ShowBorders", function(self)
+	if not S:IsHooked('FloLib_ShowBorders') then
+		S:RawHook('FloLib_ShowBorders', function(self)
 			if self.globalSettings.borders then
 				if not self.template then
-					self:SetTemplate("Transparent")
+					self:SetTemplate('Transparent')
 				end
 				if self.settings and self.settings.color then
 					self:SetBackdropBorderColor(unpack(self.settings.color))
@@ -39,11 +39,11 @@ S:AddCallbackForAddon("FloAspectBar", "FloAspectBar", function()
 	FloLib_ShowBorders(FloAspectBar)
 
 	for i = 1, 10 do
-		AB:StyleButton(_G["FloAspectBarButton" .. i])
+		AB:StyleButton(_G['FloAspectBarButton' .. i])
 		if  i > 1 then
-			_G["FloAspectBarButton" .. i]:Point("LEFT", _G["FloAspectBarButton" .. i-1],"RIGHT", 2, 0)
+			_G['FloAspectBarButton' .. i]:Point('LEFT', _G['FloAspectBarButton' .. i-1],'RIGHT', 2, 0)
 		else
-			_G["FloAspectBarButton" .. i]:Point("LEFT", 5, 0)
+			_G['FloAspectBarButton' .. i]:Point('LEFT', 5, 0)
 		end
 	end
 end)

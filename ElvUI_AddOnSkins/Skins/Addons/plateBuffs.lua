@@ -1,8 +1,8 @@
 local E, L, V, P, G = unpack(ElvUI)
-local S = E:GetModule("Skins")
-local AS = E:GetModule("AddOnSkins")
+local S = E:GetModule('Skins')
+local AS = E:GetModule('AddOnSkins')
 
-if not AS:IsAddonLODorEnabled("PlateBuffs") then return end
+if not AS:IsAddonLODorEnabled('PlateBuffs') then return end
 
 local unpack = unpack
 
@@ -11,13 +11,13 @@ local hooksecurefunc = hooksecurefunc
 -- PlateBuffs 1.5.4
 -- https://www.wowace.com/projects/platebuffs/files/447971
 
-S:AddCallbackForAddon("PlateBuffs", "PlateBuffs", function()
+S:AddCallbackForAddon('PlateBuffs', 'PlateBuffs', function()
 	if not E.private.addOnSkins.PlateBuffs then return end
 
-	local PlateBuffs = LibStub("AceAddon-3.0"):GetAddon("PlateBuffs", true)
+	local PlateBuffs = LibStub('AceAddon-3.0'):GetAddon('PlateBuffs', true)
 	if not PlateBuffs then return end
 
-	local NP = E:GetModule("NamePlates")
+	local NP = E:GetModule('NamePlates')
 
 	local buffBars = PlateBuffs.buffBars
 	local buffFrames = PlateBuffs.buffFrames
@@ -30,7 +30,7 @@ S:AddCallbackForAddon("PlateBuffs", "PlateBuffs", function()
 			frame.cdbg.Show = E.noop
 			frame.cdbg:Hide()
 
-			hooksecurefunc(frame.border, "SetVertexColor", function(self, r, g, b)
+			hooksecurefunc(frame.border, 'SetVertexColor', function(self, r, g, b)
 				local parent = self:GetParent():GetParent()
 				parent.texture.bordertop:SetTexture(r, g, b)
 				parent.texture.borderbottom:SetTexture(r, g, b)
@@ -43,7 +43,7 @@ S:AddCallbackForAddon("PlateBuffs", "PlateBuffs", function()
 		end
 	end
 
-	hooksecurefunc(PlateBuffs, "BuildBuffFrame", function(self, plate)
+	hooksecurefunc(PlateBuffs, 'BuildBuffFrame', function(self, plate)
 		local total = 1
 		if buffFrames[plate][total] then
 			StyleAuraIcon(buffFrames[plate][total])
@@ -56,7 +56,7 @@ S:AddCallbackForAddon("PlateBuffs", "PlateBuffs", function()
 			if buffFrames[plate][total] then
 				StyleAuraIcon(buffFrames[plate][total])
 				buffFrames[plate][total]:ClearAllPoints()
-				buffFrames[plate][total]:SetPoint("BOTTOMLEFT", prevFrame, "BOTTOMRIGHT", E.Border + E.Spacing*3, 0)
+				buffFrames[plate][total]:SetPoint('BOTTOMLEFT', prevFrame, 'BOTTOMRIGHT', E.Border + E.Spacing*3, 0)
 			end
 
 			prevFrame = self.buffFrames[plate][total]
@@ -71,9 +71,9 @@ S:AddCallbackForAddon("PlateBuffs", "PlateBuffs", function()
 						StyleAuraIcon(buffFrames[plate][total])
 						buffFrames[plate][total]:ClearAllPoints()
 						if i == 1 then
-							buffFrames[plate][total]:SetPoint("BOTTOMLEFT", buffBars[plate][r], E.Border + E.Spacing*3, 0)
+							buffFrames[plate][total]:SetPoint('BOTTOMLEFT', buffBars[plate][r], E.Border + E.Spacing*3, 0)
 						else
-							buffFrames[plate][total]:SetPoint("BOTTOMLEFT", prevFrame, "BOTTOMRIGHT", E.Border + E.Spacing*3, 0)
+							buffFrames[plate][total]:SetPoint('BOTTOMLEFT', prevFrame, 'BOTTOMRIGHT', E.Border + E.Spacing*3, 0)
 						end
 					end
 

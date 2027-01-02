@@ -1,8 +1,8 @@
 local E, L, V, P, G = unpack(ElvUI)
-local S = E:GetModule("Skins")
-local AS = E:GetModule("AddOnSkins")
+local S = E:GetModule('Skins')
+local AS = E:GetModule('AddOnSkins')
 
-if not AS:IsAddonLODorEnabled("DBM-Core") then return end
+if not AS:IsAddonLODorEnabled('DBM-Core') then return end
 
 local _G = _G
 local unpack = unpack
@@ -14,7 +14,7 @@ local hooksecurefunc = hooksecurefunc
 -- Deadly Boss Mods 4.52 r4442
 -- https://www.curseforge.com/wow/addons/deadly-boss-mods/files/447605
 
-S:AddCallbackForAddon("DBM-Core", "DBM-Core", function()
+S:AddCallbackForAddon('DBM-Core', 'DBM-Core', function()
 	if not E.private.addOnSkins.DBM then return end
 
 	local backportVersion = DBM.ReleaseRevision > 7000
@@ -22,23 +22,23 @@ S:AddCallbackForAddon("DBM-Core", "DBM-Core", function()
 
 	local function createIconOverlay(id, parent)
 		local db = E.db.addOnSkins
-		local frame = CreateFrame("Frame", "$parentIcon" .. id .. "Overlay", parent)
+		local frame = CreateFrame('Frame', '$parentIcon' .. id .. 'Overlay', parent)
 		frame:SetTemplate()
 
 		if id == 1 then
 			if db.DBMSkinHalf then
-				frame:Point("BOTTOMRIGHT", parent, "BOTTOMLEFT", - db.dbmIconXOffset, 0)
+				frame:Point('BOTTOMRIGHT', parent, 'BOTTOMLEFT', - db.dbmIconXOffset, 0)
 			else
-				frame:Point("RIGHT", parent, "LEFT", - db.dbmIconXOffset, 0)
+				frame:Point('RIGHT', parent, 'LEFT', - db.dbmIconXOffset, 0)
 			end
 		elseif db.DBMSkinHalf then
-			frame:Point("BOTTOMLEFT", parent, "BOTTOMRIGHT", db.dbmIconXOffset, 0)
+			frame:Point('BOTTOMLEFT', parent, 'BOTTOMRIGHT', db.dbmIconXOffset, 0)
 		else
-			frame:Point("LEFT", parent, "RIGHT", db.dbmIconXOffset, 0)
+			frame:Point('LEFT', parent, 'RIGHT', db.dbmIconXOffset, 0)
 		end
 
-		local backdroptex = frame:CreateTexture(nil, "BORDER")
-		backdroptex:SetTexture("Interface\\Icons\\Spell_Nature_WispSplode")
+		local backdroptex = frame:CreateTexture(nil, 'BORDER')
+		backdroptex:SetTexture('Interface\\Icons\\Spell_Nature_WispSplode')
 		backdroptex:SetInside(frame)
 		backdroptex:SetTexCoord(unpack(E.TexCoords))
 
@@ -50,13 +50,13 @@ S:AddCallbackForAddon("DBM-Core", "DBM-Core", function()
 
 		local frame = self.frame
 		local frameName = frame:GetName()
-		local bar = _G[frameName .. "Bar"]
-		local background = _G[frameName .. "BarBackground"]
-		local icon1 = _G[frameName .. "BarIcon1"]
-		local icon2 = _G[frameName .. "BarIcon2"]
-		local name = _G[frameName .. "BarName"]
-		local timer = _G[frameName .. "BarTimer"]
-		local spark = _G[frameName .. "BarSpark"]
+		local bar = _G[frameName .. 'Bar']
+		local background = _G[frameName .. 'BarBackground']
+		local icon1 = _G[frameName .. 'BarIcon1']
+		local icon2 = _G[frameName .. 'BarIcon2']
+		local name = _G[frameName .. 'BarName']
+		local timer = _G[frameName .. 'BarTimer']
+		local spark = _G[frameName .. 'BarSpark']
 
 		local scale = self.enlarged and self.owner.options.HugeScale or self.owner.options.Scale
 		local barWidth = (self.enlarged and self.owner.options.HugeWidth or self.owner.options.Width) * scale
@@ -72,7 +72,7 @@ S:AddCallbackForAddon("DBM-Core", "DBM-Core", function()
 		self._icon2 = icon2
 		self._name = name
 		self._timer = timer
-		self._font = E.LSM:Fetch("font", db.dbmFont)
+		self._font = E.LSM:Fetch('font', db.dbmFont)
 
 		if not icon1.overlay then
 			icon1.overlay = createIconOverlay(1, frame)
@@ -110,17 +110,17 @@ S:AddCallbackForAddon("DBM-Core", "DBM-Core", function()
 				self.owner.options.HugeBarYOffset = 20
 			end
 
-			name:Point("BOTTOMLEFT", frame, "TOPLEFT", 0, 3)
+			name:Point('BOTTOMLEFT', frame, 'TOPLEFT', 0, 3)
 			if backportVersion then
-				name:Point("BOTTOMRIGHT", timer, "BOTTOMLEFT")
+				name:Point('BOTTOMRIGHT', timer, 'BOTTOMLEFT')
 			end
-			timer:Point("BOTTOMRIGHT", frame, "TOPRIGHT", 1, 3)
+			timer:Point('BOTTOMRIGHT', frame, 'TOPRIGHT', 1, 3)
 		else
-			name:Point("LEFT", 5, 0)
+			name:Point('LEFT', 5, 0)
 			if backportVersion then
-				name:Point("RIGHT", timer, "LEFT")
+				name:Point('RIGHT', timer, 'LEFT')
 			end
-			timer:Point("RIGHT", -5, 0)
+			timer:Point('RIGHT', -5, 0)
 		end
 
 		if not backportVersion then
@@ -146,21 +146,21 @@ S:AddCallbackForAddon("DBM-Core", "DBM-Core", function()
 
 		for bar in self:GetBarIterator() do
 			if not bar.injected then
-				hooksecurefunc(bar, "Update", function()
+				hooksecurefunc(bar, 'Update', function()
 					local sparkEnabled = DBT.Options.Spark
 					if not (db.DBMSkinHalf and sparkEnabled) then return end
-					local spark = _G[bar.frame:GetName().."BarSpark"]
+					local spark = _G[bar.frame:GetName()..'BarSpark']
 					spark:SetSize(12, ((bar.enlarged and DBT.Options.HugeHeight or DBT.Options.Height) * 3) - 2)
 					local a, b, c, d = spark:GetPoint()
 					spark:SetPoint(a, b, c, d, 0)
 				end)
-				hooksecurefunc(bar, "ApplyStyle", function()
+				hooksecurefunc(bar, 'ApplyStyle', function()
 					local frame = bar.frame
-					local tbar = _G[frame:GetName().."Bar"]
-					local icon1 = _G[frame:GetName().."BarIcon1"]
-					local icon2 = _G[frame:GetName().."BarIcon2"]
-					local name = _G[frame:GetName().."BarName"]
-					local timer = _G[frame:GetName().."BarTimer"]
+					local tbar = _G[frame:GetName()..'Bar']
+					local icon1 = _G[frame:GetName()..'BarIcon1']
+					local icon2 = _G[frame:GetName()..'BarIcon2']
+					local name = _G[frame:GetName()..'BarName']
+					local timer = _G[frame:GetName()..'BarTimer']
 					local iconSize = (bar.enlarged and DBT.Options.HugeHeight or DBT.Options.Height) * db.dbmIconSize
 					if db.DBMSkinHalf then
 						iconSize = iconSize * 2
@@ -189,21 +189,21 @@ S:AddCallbackForAddon("DBM-Core", "DBM-Core", function()
 					name:ClearAllPoints()
 					name:SetWidth(165)
 					name:SetHeight(8)
-					name:SetJustifyH("LEFT")
+					name:SetJustifyH('LEFT')
 					name:SetShadowColor(0, 0, 0, 0)
 
 					timer:ClearAllPoints()
-					timer:SetJustifyH("RIGHT")
+					timer:SetJustifyH('RIGHT')
 					timer:SetShadowColor(0, 0, 0, 0)
 
 					if db.DBMSkinHalf then
-						name:SetPoint("BOTTOMLEFT", frame, "TOPLEFT", 0, db.dbmBarTextYOffset)
-						name:SetPoint("BOTTOMRIGHT", timer, "BOTTOMLEFT") -- truncation
-						timer:SetPoint("BOTTOMRIGHT", frame, "TOPRIGHT", -1, 1)
+						name:SetPoint('BOTTOMLEFT', frame, 'TOPLEFT', 0, db.dbmBarTextYOffset)
+						name:SetPoint('BOTTOMRIGHT', timer, 'BOTTOMLEFT') -- truncation
+						timer:SetPoint('BOTTOMRIGHT', frame, 'TOPRIGHT', -1, 1)
 					else
-						name:SetPoint("LEFT", frame, "LEFT", 4, 0)
-						name:SetPoint("RIGHT", timer, "LEFT") -- truncation
-						timer:SetPoint("RIGHT", frame, "RIGHT", -4, 0)
+						name:SetPoint('LEFT', frame, 'LEFT', 4, 0)
+						name:SetPoint('RIGHT', timer, 'LEFT') -- truncation
+						timer:SetPoint('RIGHT', frame, 'RIGHT', -4, 0)
 					end
 
 					if DBT.Options.IconLeft then icon1.overlay:Show() else icon1.overlay:Hide() end
@@ -221,13 +221,13 @@ S:AddCallbackForAddon("DBM-Core", "DBM-Core", function()
 		self.SetPoint = nil
 	end
 	local function preUpdate(self, elapsed)
-		if (self.timer - elapsed > 0) and self.moving == "move" and self.moveElapsed <= 0.5 and self.owner.options.ExpandUpwards then
+		if (self.timer - elapsed > 0) and self.moving == 'move' and self.moveElapsed <= 0.5 and self.owner.options.ExpandUpwards then
 			self.frame.SetPoint = correctPoint
 		end
 	end
 
 	local function setPosition(self)
-		if self.moving == "enlarge" then return end
+		if self.moving == 'enlarge' then return end
 
 		local enlarged = self.enlarged
 		local expandUpwards = backportVersion and (enlarged and self.owner.options.ExpandUpwardsLarge or self.owner.options.ExpandUpwards) or self.owner.options.ExpandUpwards
@@ -235,14 +235,14 @@ S:AddCallbackForAddon("DBM-Core", "DBM-Core", function()
 
 		self.frame:ClearAllPoints()
 		if expandUpwards then
-			self.frame:SetPoint("BOTTOM", anchor, "TOP", self.owner.options[enlarged and "HugeBarXOffset" or "BarXOffset"], self.owner.options[enlarged and "HugeBarYOffset" or "BarYOffset"])
+			self.frame:SetPoint('BOTTOM', anchor, 'TOP', self.owner.options[enlarged and 'HugeBarXOffset' or 'BarXOffset'], self.owner.options[enlarged and 'HugeBarYOffset' or 'BarYOffset'])
 		else
-			self.frame:SetPoint("TOP", anchor, "BOTTOM", self.owner.options[enlarged and "HugeBarXOffset" or "BarXOffset"], -self.owner.options[enlarged and "HugeBarYOffset" or "BarYOffset"])
+			self.frame:SetPoint('TOP', anchor, 'BOTTOM', self.owner.options[enlarged and 'HugeBarXOffset' or 'BarXOffset'], -self.owner.options[enlarged and 'HugeBarYOffset' or 'BarYOffset'])
 		end
 	end
 
 	local function moveToNextPosition(self, oldX, oldY)
-		if self.moving == "enlarge" then return end
+		if self.moving == 'enlarge' then return end
 
 		local enlarged = self.enlarged
 		local expandUpwards = backportVersion and (enlarged and self.owner.options.ExpandUpwardsLarge or self.owner.options.ExpandUpwards) or self.owner.options.ExpandUpwards
@@ -250,20 +250,20 @@ S:AddCallbackForAddon("DBM-Core", "DBM-Core", function()
 
 		oldX = oldX or (self.frame:GetRight() - self.frame:GetWidth() / 2)
 		if expandUpwards then
-			oldY = oldY or self.frame:GetTop() + self.owner.options[enlarged and "HugeBarYOffset" or "BarYOffset"]
+			oldY = oldY or self.frame:GetTop() + self.owner.options[enlarged and 'HugeBarYOffset' or 'BarYOffset']
 		else
-			oldY = oldY or self.frame:GetTop() - self.owner.options[enlarged and "HugeBarYOffset" or "BarYOffset"]
+			oldY = oldY or self.frame:GetTop() - self.owner.options[enlarged and 'HugeBarYOffset' or 'BarYOffset']
 		end
 
 		self.frame:ClearAllPoints()
 		if expandUpwards then
-			self.movePoint = "BOTTOM"
-			self.moveRelPoint = "TOP"
-			self.frame:SetPoint("BOTTOM", newAnchor, "TOP", self.owner.options[enlarged and "HugeBarXOffset" or "BarXOffset"], self.owner.options[enlarged and "HugeBarYOffset" or "BarYOffset"])
+			self.movePoint = 'BOTTOM'
+			self.moveRelPoint = 'TOP'
+			self.frame:SetPoint('BOTTOM', newAnchor, 'TOP', self.owner.options[enlarged and 'HugeBarXOffset' or 'BarXOffset'], self.owner.options[enlarged and 'HugeBarYOffset' or 'BarYOffset'])
 		else
-			self.movePoint = "TOP"
-			self.moveRelPoint = "BOTTOM"
-			self.frame:SetPoint("TOP", newAnchor, "BOTTOM", self.owner.options[enlarged and "HugeBarXOffset" or "BarXOffset"], -self.owner.options[enlarged and "HugeBarYOffset" or "BarYOffset"])
+			self.movePoint = 'TOP'
+			self.moveRelPoint = 'BOTTOM'
+			self.frame:SetPoint('TOP', newAnchor, 'BOTTOM', self.owner.options[enlarged and 'HugeBarXOffset' or 'BarXOffset'], -self.owner.options[enlarged and 'HugeBarYOffset' or 'BarYOffset'])
 		end
 
 		local newX = self.frame:GetRight() - self.frame:GetWidth() / 2
@@ -274,10 +274,10 @@ S:AddCallbackForAddon("DBM-Core", "DBM-Core", function()
 		self.moveOffsetY = -(newY - oldY)
 		self.moveElapsed = 0
 
-		if self.owner.options.BarStyle ~= "NoAnim" then
+		if self.owner.options.BarStyle ~= 'NoAnim' then
 			self.frame:ClearAllPoints()
 			self.frame:SetPoint(self.movePoint, newAnchor, self.moveRelPoint, self.moveOffsetX, self.moveOffsetY)
-			self.moving = "move"
+			self.moving = 'move'
 		end
 	end
 
@@ -291,26 +291,26 @@ S:AddCallbackForAddon("DBM-Core", "DBM-Core", function()
 
 		self.frame:ClearAllPoints()
 		if expandUpwards then
-			self.movePoint = "BOTTOM"
-			self.moveRelPoint = "TOP"
-			self.frame:SetPoint("BOTTOM", newAnchor, "TOP", self.owner.options[enlarged and "HugeBarXOffset" or "BarXOffset"], self.owner.options[enlarged and "HugeBarYOffset" or "BarYOffset"])
+			self.movePoint = 'BOTTOM'
+			self.moveRelPoint = 'TOP'
+			self.frame:SetPoint('BOTTOM', newAnchor, 'TOP', self.owner.options[enlarged and 'HugeBarXOffset' or 'BarXOffset'], self.owner.options[enlarged and 'HugeBarYOffset' or 'BarYOffset'])
 		else
-			self.movePoint = "TOP"
-			self.moveRelPoint = "BOTTOM"
-			self.frame:SetPoint("TOP", newAnchor, "BOTTOM", self.owner.options[enlarged and "HugeBarXOffset" or "BarXOffset"], -self.owner.options[enlarged and "HugeBarYOffset" or "BarYOffset"])
+			self.movePoint = 'TOP'
+			self.moveRelPoint = 'BOTTOM'
+			self.frame:SetPoint('TOP', newAnchor, 'BOTTOM', self.owner.options[enlarged and 'HugeBarXOffset' or 'BarXOffset'], -self.owner.options[enlarged and 'HugeBarYOffset' or 'BarYOffset'])
 		end
 
 		local newX = self.frame:GetRight() - self.frame:GetWidth() / 2
 		local newY = self.frame:GetTop()
 
-		self.moving = self.owner.options.BarStyle == "NoAnim" and "nextEnlarge" or "enlarge"
+		self.moving = self.owner.options.BarStyle == 'NoAnim' and 'nextEnlarge' or 'enlarge'
 		self.moveAnchor = newAnchor
 		self.moveOffsetX = -(newX - oldX)
 		self.moveOffsetY = -(newY - oldY)
 		self.moveElapsed = 0
 
 		self.frame:ClearAllPoints()
-		self.frame:SetPoint("TOP", newAnchor, "BOTTOM", self.moveOffsetX, self.moveOffsetY)
+		self.frame:SetPoint('TOP', newAnchor, 'BOTTOM', self.moveOffsetX, self.moveOffsetY)
 	end
 
 	local function animateEnlarge(self, elapsed)
@@ -350,17 +350,17 @@ S:AddCallbackForAddon("DBM-Core", "DBM-Core", function()
 	end
 
 	if backportVersion2 then
-		hooksecurefunc(DBT, "CreateBar", skinBars)
+		hooksecurefunc(DBT, 'CreateBar', skinBars)
 	else
-		S:SecureHook(DBT, "CreateBar", function(self)
+		S:SecureHook(DBT, 'CreateBar', function(self)
 			local hooked
 			for bar in pairs(self.bars) do
 				if not hooked then
 					local mt = getmetatable(bar).__index
 
-					hooksecurefunc(mt, "ApplyStyle", applyStyle)
+					hooksecurefunc(mt, 'ApplyStyle', applyStyle)
 					if not backportVersion then
-						S:Hook(mt, "Update", preUpdate)
+						S:Hook(mt, 'Update', preUpdate)
 					end
 
 					mt.SetPosition = setPosition
@@ -375,7 +375,7 @@ S:AddCallbackForAddon("DBM-Core", "DBM-Core", function()
 				bar:SetPosition()
 			end
 
-			S:Unhook(DBT, "CreateBar")
+			S:Unhook(DBT, 'CreateBar')
 		end)
 	end
 
@@ -383,7 +383,7 @@ S:AddCallbackForAddon("DBM-Core", "DBM-Core", function()
 		local db = E.db.addOnSkins
 
 		local count = 1
-		local bar = _G["DBM_BossHealth_Bar_" .. count]
+		local bar = _G['DBM_BossHealth_Bar_' .. count]
 		local barName, background, progress, name, timer
 		local point1, anchor, point2
 
@@ -392,15 +392,15 @@ S:AddCallbackForAddon("DBM-Core", "DBM-Core", function()
 			if not point1 then return end
 
 			barName = bar:GetName()
-			background = _G[barName .. "BarBorder"]
-			progress = _G[barName .. "Bar"]
-			name = _G[barName .. "BarName"]
-			timer = _G[barName .. "BarTimer"]
+			background = _G[barName .. 'BarBorder']
+			progress = _G[barName .. 'Bar']
+			name = _G[barName .. 'BarName']
+			timer = _G[barName .. 'BarTimer']
 
 			bar:ClearAllPoints()
 
 			bar:Height(db.dbmBarHeight)
-			bar:SetTemplate("Transparent")
+			bar:SetTemplate('Transparent')
 
 			background:SetNormalTexture(nil)
 
@@ -409,12 +409,12 @@ S:AddCallbackForAddon("DBM-Core", "DBM-Core", function()
 			progress:SetInside(bar)
 
 			name:ClearAllPoints()
-			name:Point("LEFT", bar, "LEFT", 4, 0)
-			name:SetFont(E.LSM:Fetch("font", db.dbmFont), db.dbmFontSize, db.dbmFontOutline)
+			name:Point('LEFT', bar, 'LEFT', 4, 0)
+			name:SetFont(E.LSM:Fetch('font', db.dbmFont), db.dbmFontSize, db.dbmFontOutline)
 
 			timer:ClearAllPoints()
-			timer:Point("RIGHT", bar, "RIGHT", -4, 0)
-			timer:SetFont(E.LSM:Fetch("font", db.dbmFont), db.dbmFontSize, db.dbmFontOutline)
+			timer:Point('RIGHT', bar, 'RIGHT', -4, 0)
+			timer:SetFont(E.LSM:Fetch('font', db.dbmFont), db.dbmFontSize, db.dbmFontOutline)
 
 			if DBM.Options.HealthFrameGrowUp then
 				bar:Point(point1, anchor, point2, 0, count == 1 and 8 or 4)
@@ -423,35 +423,35 @@ S:AddCallbackForAddon("DBM-Core", "DBM-Core", function()
 			end
 
 			count = count + 1
-			bar = _G["DBM_BossHealth_Bar_" .. count]
+			bar = _G['DBM_BossHealth_Bar_' .. count]
 		end
 	end
 
-	hooksecurefunc(DBM.BossHealth, "Show", SkinBoss)
-	hooksecurefunc(DBM.BossHealth, "AddBoss", SkinBoss)
-	hooksecurefunc(DBM.BossHealth, "UpdateSettings", SkinBoss)
+	hooksecurefunc(DBM.BossHealth, 'Show', SkinBoss)
+	hooksecurefunc(DBM.BossHealth, 'AddBoss', SkinBoss)
+	hooksecurefunc(DBM.BossHealth, 'UpdateSettings', SkinBoss)
 
-	S:SecureHook(DBM.RangeCheck, "Show", function(self)
+	S:SecureHook(DBM.RangeCheck, 'Show', function(self)
 		if not DBMRangeCheck then return end
 
-		DBMRangeCheck:SetTemplate("Transparent")
-		E:GetModule("Tooltip"):HookScript(DBMRangeCheck, "OnShow", "SetStyle")
+		DBMRangeCheck:SetTemplate('Transparent')
+		E:GetModule('Tooltip'):HookScript(DBMRangeCheck, 'OnShow', 'SetStyle')
 
-		S:Unhook(self, "Show")
+		S:Unhook(self, 'Show')
 	end)
 
 	if backportVersion then
-		S:RawHook(DBM, "AddWarning", function(self, text, ...)
-			if find(text, " |T") then
-				text = gsub(text, "(:12:12)", ":18:18:0:0:64:64:5:59:5:59")
+		S:RawHook(DBM, 'AddWarning', function(self, text, ...)
+			if find(text, ' |T') then
+				text = gsub(text, '(:12:12)', ':18:18:0:0:64:64:5:59:5:59')
 			end
 
 			return S.hooks[DBM].AddWarning(self, text, ...)
 		end)
 	else
-		S:RawHook("RaidNotice_AddMessage", function(noticeFrame, textString, colorInfo)
-			if find(textString, " |T") then
-				textString = gsub(textString, "(:12:12)", ":18:18:0:0:64:64:5:59:5:59")
+		S:RawHook('RaidNotice_AddMessage', function(noticeFrame, textString, colorInfo)
+			if find(textString, ' |T') then
+				textString = gsub(textString, '(:12:12)', ':18:18:0:0:64:64:5:59:5:59')
 			end
 
 			return S.hooks.RaidNotice_AddMessage(noticeFrame, textString, colorInfo)
@@ -459,8 +459,8 @@ S:AddCallbackForAddon("DBM-Core", "DBM-Core", function()
 	end
 
 	if DBM.ShowUpdateReminder then
-		S:SecureHook(DBM, "ShowUpdateReminder", function(self)
-			DBMUpdateReminder:SetTemplate("Transparent")
+		S:SecureHook(DBM, 'ShowUpdateReminder', function(self)
+			DBMUpdateReminder:SetTemplate('Transparent')
 			DBMUpdateReminder:EnableMouse(true)
 
 			local editBox, button = DBMUpdateReminder:GetChildren()
@@ -474,38 +474,38 @@ S:AddCallbackForAddon("DBM-Core", "DBM-Core", function()
 
 			S:HandleButton(button)
 
-			S:Unhook(self, "ShowUpdateReminder")
+			S:Unhook(self, 'ShowUpdateReminder')
 		end)
 	end
 end)
 
-S:AddCallbackForAddon("DBM-GUI", "DBM-GUI", function()
+S:AddCallbackForAddon('DBM-GUI', 'DBM-GUI', function()
 	if not E.private.addOnSkins.DBM then return end
 	local backportVersion2 = DBM.ReleaseRevision >= 20220412000000 -- 9.2.14
 
-	DBM_GUI_OptionsFrame:SetTemplate("Transparent")
+	DBM_GUI_OptionsFrame:SetTemplate('Transparent')
 
-	DBM_GUI_OptionsFrameHeader:Point("TOP", 0, 7)
+	DBM_GUI_OptionsFrameHeader:Point('TOP', 0, 7)
 	DBM_GUI_OptionsFrameHeader:Hide()
 
-	DBM_GUI_OptionsFramePanelContainer:SetTemplate("Transparent")
+	DBM_GUI_OptionsFramePanelContainer:SetTemplate('Transparent')
 
 	if backportVersion2 then
 		for i = 1, #DBM_GUI.tabs do -- can be variable
-			S:HandleTab(_G["DBM_GUI_OptionsFrameTab" .. i])
+			S:HandleTab(_G['DBM_GUI_OptionsFrameTab' .. i])
 		end
 	else
 		S:HandleTab(DBM_GUI_OptionsFrameTab1)
 		S:HandleTab(DBM_GUI_OptionsFrameTab2)
 	end
 
-	DBM_GUI_OptionsFrameTab1:Point("BOTTOMLEFT", backportVersion2 and DBM_GUI_OptionsFrameList or DBM_GUI_OptionsFrameBossMods, "TOPLEFT", 6, -4)
-	DBM_GUI_OptionsFrameTab1Text:SetPoint("CENTER", 0, 0)
-	DBM_GUI_OptionsFrameTab2Text:SetPoint("CENTER", 0, 0)
+	DBM_GUI_OptionsFrameTab1:Point('BOTTOMLEFT', backportVersion2 and DBM_GUI_OptionsFrameList or DBM_GUI_OptionsFrameBossMods, 'TOPLEFT', 6, -4)
+	DBM_GUI_OptionsFrameTab1Text:SetPoint('CENTER', 0, 0)
+	DBM_GUI_OptionsFrameTab2Text:SetPoint('CENTER', 0, 0)
 
 	S:HandleScrollBar(DBM_GUI_OptionsFramePanelContainerFOVScrollBar)
-	DBM_GUI_OptionsFramePanelContainerFOVScrollBar:Point("TOPRIGHT", 18, -16)
-	DBM_GUI_OptionsFramePanelContainerFOVScrollBar:Point("BOTTOMRIGHT", 18, 14)
+	DBM_GUI_OptionsFramePanelContainerFOVScrollBar:Point('TOPRIGHT', 18, -16)
+	DBM_GUI_OptionsFramePanelContainerFOVScrollBar:Point('BOTTOMRIGHT', 18, 14)
 
 	S:HandleButton(DBM_GUI_OptionsFrameOkay)
 
@@ -520,72 +520,72 @@ S:AddCallbackForAddon("DBM-GUI", "DBM-GUI", function()
 
 		-- Panel Container FOV Scrollbar backdrop
 		local child = select(3, DBM_GUI_OptionsFramePanelContainerFOVScrollBar:GetChildren())
-		if child and child:IsObjectType("Frame") then
+		if child and child:IsObjectType('Frame') then
 			child:StripTextures()
 		end
 
 		-- Dropdown list & scrollbar
 		DBM_GUI_DropDownList:StripTextures() -- removes UI-Tooltip-Border
 		S:HandleScrollBar(DBM_GUI_DropDownListScrollBar) -- original position and size are ruined, so rebuild them below
-		DBM_GUI_DropDownListScrollBar:Point("TOPRIGHT", -3, -16)
-		DBM_GUI_DropDownListScrollBar:Point("BOTTOMLEFT", 2, 16)
+		DBM_GUI_DropDownListScrollBar:Point('TOPRIGHT', -3, -16)
+		DBM_GUI_DropDownListScrollBar:Point('BOTTOMLEFT', 2, 16)
 		DBM_GUI_DropDownListScrollBarScrollUpButton:SetSize(12, 12)
 		DBM_GUI_DropDownListScrollBarScrollDownButton:SetSize(12, 12)
 		DBM_GUI_DropDownListScrollBarThumbTexture:SetSize(14, 18)
 	end
 
-	S:SecureHookScript(DBM_GUI_OptionsFrame, "OnShow", function(self)
+	S:SecureHookScript(DBM_GUI_OptionsFrame, 'OnShow', function(self)
 		if backportVersion2 then
 			DBM_GUI_OptionsFrameList:StripTextures()
-			DBM_GUI_OptionsFrameList:SetTemplate("Transparent")
+			DBM_GUI_OptionsFrameList:SetTemplate('Transparent')
 
 			DBM_GUI_OptionsFrameListList:StripTextures()
 			S:HandleScrollBar(DBM_GUI_OptionsFrameListListScrollBar)
-			DBM_GUI_OptionsFrameListListScrollBar:Point("TOPRIGHT", 1, -18)
-			DBM_GUI_OptionsFrameListListScrollBar:Point("BOTTOMLEFT", 7, 18)
+			DBM_GUI_OptionsFrameListListScrollBar:Point('TOPRIGHT', 1, -18)
+			DBM_GUI_OptionsFrameListListScrollBar:Point('BOTTOMLEFT', 7, 18)
 
 		else
 			DBM_GUI_OptionsFrameBossMods:StripTextures()
-			DBM_GUI_OptionsFrameBossMods:SetTemplate("Transparent")
+			DBM_GUI_OptionsFrameBossMods:SetTemplate('Transparent')
 
 			DBM_GUI_OptionsFrameBossModsList:StripTextures()
 			S:HandleScrollBar(DBM_GUI_OptionsFrameBossModsListScrollBar)
-			DBM_GUI_OptionsFrameBossModsListScrollBar:Point("TOPRIGHT", 1, -18)
-			DBM_GUI_OptionsFrameBossModsListScrollBar:Point("BOTTOMLEFT", 7, 18)
+			DBM_GUI_OptionsFrameBossModsListScrollBar:Point('TOPRIGHT', 1, -18)
+			DBM_GUI_OptionsFrameBossModsListScrollBar:Point('BOTTOMLEFT', 7, 18)
 
 			for _, button in ipairs(DBM_GUI_OptionsFrameBossMods.buttons) do
-				S:HandleCollapseExpandButton(button.toggle, "auto")
-				button.toggle:Point("TOPLEFT", 3, 0)
+				S:HandleCollapseExpandButton(button.toggle, 'auto')
+				button.toggle:Point('TOPLEFT', 3, 0)
 			end
 
 			DBM_GUI_OptionsFrameDBMOptions:StripTextures()
-			DBM_GUI_OptionsFrameDBMOptions:SetTemplate("Transparent")
+			DBM_GUI_OptionsFrameDBMOptions:SetTemplate('Transparent')
 
 			DBM_GUI_OptionsFrameDBMOptionsList:StripTextures()
 			S:HandleScrollBar(DBM_GUI_OptionsFrameDBMOptionsListScrollBar)
-			DBM_GUI_OptionsFrameDBMOptionsListScrollBar:Point("TOPRIGHT", 1, -18)
-			DBM_GUI_OptionsFrameDBMOptionsListScrollBar:Point("BOTTOMLEFT", 7, 18)
+			DBM_GUI_OptionsFrameDBMOptionsListScrollBar:Point('TOPRIGHT', 1, -18)
+			DBM_GUI_OptionsFrameDBMOptionsListScrollBar:Point('BOTTOMLEFT', 7, 18)
 
 			for _, button in ipairs(DBM_GUI_OptionsFrameDBMOptions.buttons) do
-				S:HandleCollapseExpandButton(button.toggle, "auto")
-				button.toggle:Point("TOPLEFT", 3, 0)
+				S:HandleCollapseExpandButton(button.toggle, 'auto')
+				button.toggle:Point('TOPLEFT', 3, 0)
 			end
 		end
 
-		S:Unhook(self, "OnShow")
+		S:Unhook(self, 'OnShow')
 	end)
 --[[
 	hooksecurefunc(DBM_GUI_OptionsFrame, "DisplayButton", function(self, button, element)
 		button.toggle:Point("LEFT", 8 * element.depth - 5, 2);
 	end)
 --]]
-	S:RawHook(DBM_GUI, "CreateNewPanel", function(self, ...)
+	S:RawHook(DBM_GUI, 'CreateNewPanel', function(self, ...)
 		local panel = S.hooks[DBM_GUI].CreateNewPanel(self, ...)
 
 		local PanelPrototype = getmetatable(panel).__index
 
-		hooksecurefunc(PanelPrototype, "CreateArea", function(this)
-			this.areas[#this.areas].frame:SetTemplate("Transparent", nil, true)
+		hooksecurefunc(PanelPrototype, 'CreateArea', function(this)
+			this.areas[#this.areas].frame:SetTemplate('Transparent', nil, true)
 			this.areas[#this.areas].frame:SetBackdropColor(0, 0, 0, 0)
 		end)
 --[[
@@ -621,7 +621,7 @@ S:AddCallbackForAddon("DBM-GUI", "DBM-GUI", function()
 			return button
 		end)
 --]]
-		S:Unhook(DBM_GUI, "CreateNewPanel")
+		S:Unhook(DBM_GUI, 'CreateNewPanel')
 
 		return panel
 	end)

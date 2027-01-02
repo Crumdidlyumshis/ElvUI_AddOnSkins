@@ -1,15 +1,15 @@
 local E, L, V, P, G = unpack(ElvUI)
-local S = E:GetModule("Skins")
-local AS = E:GetModule("AddOnSkins")
+local S = E:GetModule('Skins')
+local AS = E:GetModule('AddOnSkins')
 
-if not AS:IsAddonLODorEnabled("ChatBar") then return end
+if not AS:IsAddonLODorEnabled('ChatBar') then return end
 
 local _G = _G
 local abs = math.abs
 
 -- ChatBar 3.1
 
-S:AddCallbackForAddon("ChatBar", "ChatBar", function()
+S:AddCallbackForAddon('ChatBar', 'ChatBar', function()
 	if not E.private.addOnSkins.ChatBar then return end
 
 	local db = E.db.addOnSkins
@@ -22,13 +22,13 @@ S:AddCallbackForAddon("ChatBar", "ChatBar", function()
 	ChatBar_Toggle_LargeButtons = E.noop
 
 	ChatBarFrameBackground:SetOutside()
-	ChatBarFrameBackground:SetTemplate("Transparent")
+	ChatBarFrameBackground:SetTemplate('Transparent')
 
 	for i = 1, 20 do
-		local button = _G["ChatBarFrameButton" .. i]
-		local center = _G["ChatBarFrameButton" .. i .. "Center"]
-		local highlight = _G["ChatBarFrameButton" .. i .. "Highlight"]
-		local flash = _G["ChatBarFrameButton" .. i .. "Flash"]
+		local button = _G['ChatBarFrameButton' .. i]
+		local center = _G['ChatBarFrameButton' .. i .. 'Center']
+		local highlight = _G['ChatBarFrameButton' .. i .. 'Highlight']
+		local flash = _G['ChatBarFrameButton' .. i .. 'Flash']
 
 		button:StripTextures()
 		button:SetTemplate()
@@ -43,11 +43,11 @@ S:AddCallbackForAddon("ChatBar", "ChatBar", function()
 		highlight:SetTexture(1, 1, 1, 0.5)
 		flash:SetTexture(1, 1, 1, 0.5)
 
-		highlight:SetBlendMode("MOD")
-		flash:SetTexture("MOD")
+		highlight:SetBlendMode('MOD')
+		flash:SetTexture('MOD')
 	end
 
-	ChatBarFrame:SetScript("OnUpdate", function(self, elapsed)
+	ChatBarFrame:SetScript('OnUpdate', function(self, elapsed)
 		if self.slidingEnabled and self.isSliding and self.velocity and self.endsize then
 			local currSize = ChatBar_GetSize()
 
@@ -82,7 +82,7 @@ S:AddCallbackForAddon("ChatBar", "ChatBar", function()
 
 			local frame
 			for i = 1, CHAT_BAR_MAX_BUTTONS do
-				frame = _G["ChatBarFrameButton" .. i]
+				frame = _G['ChatBarFrameButton' .. i]
 				if currSize >= (i * (db.chatBarSize + db.chatBarSpacing) - db.chatBarSpacing) then
 					frame:Show()
 				else
@@ -108,48 +108,48 @@ S:AddCallbackForAddon("ChatBar", "ChatBar", function()
 
 		if ChatBar_VerticalDisplay then
 			if ChatBar_AlternateOrientation then
-				button:SetPoint("TOP", "ChatBarFrame", "TOP", 0, -db.chatBarSpacing)
+				button:SetPoint('TOP', 'ChatBarFrame', 'TOP', 0, -db.chatBarSpacing)
 			else
-				button:SetPoint("BOTTOM", "ChatBarFrame", "BOTTOM", 0, db.chatBarSpacing)
+				button:SetPoint('BOTTOM', 'ChatBarFrame', 'BOTTOM', 0, db.chatBarSpacing)
 			end
 		else
 			if ChatBar_AlternateOrientation then
-				button:SetPoint("RIGHT", "ChatBarFrame", "RIGHT", -db.chatBarSpacing, 0)
+				button:SetPoint('RIGHT', 'ChatBarFrame', 'RIGHT', -db.chatBarSpacing, 0)
 			else
-				button:SetPoint("LEFT", "ChatBarFrame", "LEFT", db.chatBarSpacing, 0)
+				button:SetPoint('LEFT', 'ChatBarFrame', 'LEFT', db.chatBarSpacing, 0)
 			end
 		end
 
 		for i = 2, CHAT_BAR_MAX_BUTTONS do
-			button = _G["ChatBarFrameButton"..i]
+			button = _G['ChatBarFrameButton'..i]
 			button:ClearAllPoints()
 			button.Text:ClearAllPoints()
 			button.Text:SetPoint(db.chatBarTextPoint, button, db.chatBarTextPoint, db.chatBarTextXOffset, db.chatBarTextYOffset)
 
 			if ChatBar_VerticalDisplay then
 				if ChatBar_AlternateOrientation then
-					button:SetPoint("TOP", "ChatBarFrameButton"..(i-1), "BOTTOM", 0, -db.chatBarSpacing)
+					button:SetPoint('TOP', 'ChatBarFrameButton'..(i-1), 'BOTTOM', 0, -db.chatBarSpacing)
 				else
-					button:SetPoint("BOTTOM", "ChatBarFrameButton"..(i-1), "TOP", 0, db.chatBarSpacing)
+					button:SetPoint('BOTTOM', 'ChatBarFrameButton'..(i-1), 'TOP', 0, db.chatBarSpacing)
 				end
 			else
 				if ChatBar_AlternateOrientation then
-					button:SetPoint("RIGHT", "ChatBarFrameButton"..(i-1), "LEFT", -db.chatBarSpacing, 0)
+					button:SetPoint('RIGHT', 'ChatBarFrameButton'..(i-1), 'LEFT', -db.chatBarSpacing, 0)
 				else
-					button:SetPoint("LEFT", "ChatBarFrameButton"..(i-1), "RIGHT", db.chatBarSpacing, 0)
+					button:SetPoint('LEFT', 'ChatBarFrameButton'..(i-1), 'RIGHT', db.chatBarSpacing, 0)
 				end
 			end
 		end
 	end
 
-	hooksecurefunc("ChatBar_UpdateButtons", function()
+	hooksecurefunc('ChatBar_UpdateButtons', function()
 		local i, buttonIndex = 1, 1
 
 		if not ChatBar_HideAllButtons then
 			while ChatBar_ChatTypes[i] and buttonIndex <= 20 do
 				if ChatBar_ChatTypes[i].show() then
-					_G["ChatBarFrameButton" .. buttonIndex]:Size(db.chatBarSize)
-					_G["ChatBarFrameButton" .. buttonIndex]:SetAlpha(1)
+					_G['ChatBarFrameButton' .. buttonIndex]:Size(db.chatBarSize)
+					_G['ChatBarFrameButton' .. buttonIndex]:SetAlpha(1)
 					buttonIndex = buttonIndex + 1
 				end
 
@@ -177,12 +177,12 @@ S:AddCallbackForAddon("ChatBar", "ChatBar", function()
 		end
 
 		while buttonIndex <= 20 do
-			_G["ChatBarFrameButton" .. buttonIndex]:SetAlpha(0)
+			_G['ChatBarFrameButton' .. buttonIndex]:SetAlpha(0)
 			buttonIndex = buttonIndex + 1
 		end
 	end)
 
 	ChatBar_UpdateButtonOrientation()
 
-	E:GetModule("Tooltip"):HookScript(ChatBarFrameTooltip, "OnShow", "SetStyle")
+	E:GetModule('Tooltip'):HookScript(ChatBarFrameTooltip, 'OnShow', 'SetStyle')
 end)

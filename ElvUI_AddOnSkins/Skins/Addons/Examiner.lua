@@ -1,8 +1,8 @@
 local E, L, V, P, G = unpack(ElvUI)
-local S = E:GetModule("Skins")
-local AS = E:GetModule("AddOnSkins")
+local S = E:GetModule('Skins')
+local AS = E:GetModule('AddOnSkins')
 
-if not AS:IsAddonLODorEnabled("Examiner") then return end
+if not AS:IsAddonLODorEnabled('Examiner') then return end
 
 local select = select
 local unpack = unpack
@@ -10,14 +10,14 @@ local unpack = unpack
 -- Examiner 10.08.14
 -- https://www.curseforge.com/wow/addons/examiner/files/445178
 
-S:AddCallbackForAddon("Examiner", "Examiner", function()
+S:AddCallbackForAddon('Examiner', 'Examiner', function()
 	if not E.private.addOnSkins.Examiner then return end
 
-	UIPanelWindows["Examiner"].width = 348
+	UIPanelWindows['Examiner'].width = 348
 
-	Examiner:CreateBackdrop("Transparent")
-	Examiner.backdrop:Point("TOPLEFT", 11, -12)
-	Examiner.backdrop:Point("BOTTOMRIGHT", -32, 4)
+	Examiner:CreateBackdrop('Transparent')
+	Examiner.backdrop:Point('TOPLEFT', 11, -12)
+	Examiner.backdrop:Point('BOTTOMRIGHT', -32, 4)
 
 	S:SetBackdropHitRect(Examiner)
 
@@ -31,12 +31,12 @@ S:AddCallbackForAddon("Examiner", "Examiner", function()
 	S:HandleCloseButton((Examiner:GetChildren()), Examiner.backdrop)
 
 	Examiner.model:Size(325, 352)
-	Examiner.model:Point("BOTTOM", -11, 12)
+	Examiner.model:Point('BOTTOM', -11, 12)
 
 	do -- Talents background
 		local talantsPage
 		for _, mod in ipairs(Examiner.modules) do
-			if mod.token == "Talents" then
+			if mod.token == 'Talents' then
 				talantsPage = mod.page
 				break
 			end
@@ -54,7 +54,7 @@ S:AddCallbackForAddon("Examiner", "Examiner", function()
 			texture.SetWidth = E.noop
 		end
 
-		Examiner.bgTopLeft:Point("TOPLEFT", Examiner, "TOPLEFT", 20, -77)
+		Examiner.bgTopLeft:Point('TOPLEFT', Examiner, 'TOPLEFT', 20, -77)
 
 		Examiner.bgTopLeft:Size(256, 256)
 		Examiner.bgTopRight:Size(67, 256)
@@ -66,9 +66,9 @@ S:AddCallbackForAddon("Examiner", "Examiner", function()
 	local function skinAzDropdown(frame)
 		frame:SetTemplate()
 
-		S:HandleNextPrevButton(frame.button, "down", dropdownArrowColor)
-		frame.button:Point("TOPRIGHT", -2, -2)
-		frame.button:Point("BOTTOMRIGHT", -2, 2)
+		S:HandleNextPrevButton(frame.button, 'down', dropdownArrowColor)
+		frame.button:Point('TOPRIGHT', -2, -2)
+		frame.button:Point('BOTTOMRIGHT', -2, 2)
 		frame.button:Size(20)
 	end
 
@@ -84,11 +84,11 @@ S:AddCallbackForAddon("Examiner", "Examiner", function()
 
 	for _, mod in ipairs(Examiner.modules) do
 		if mod.page then
-			mod.page:SetTemplate("Transparent")
+			mod.page:SetTemplate('Transparent')
 
-			if mod.token == "Talents" then
-				mod.page:SetTemplate("Transparent")
-				mod.page:Point("BOTTOM", -21, 40)
+			if mod.token == 'Talents' then
+				mod.page:SetTemplate('Transparent')
+				mod.page:Point('BOTTOM', -21, 40)
 				mod.page:Size(304, 324)
 			elseif mod.showItems then
 				mod.page:Size(237, 284)
@@ -99,20 +99,20 @@ S:AddCallbackForAddon("Examiner", "Examiner", function()
 
 		if mod.button then
 			if not buttonReposition then
-				mod.button:Point("BOTTOMLEFT", 24, 12)
+				mod.button:Point('BOTTOMLEFT', 24, 12)
 				buttonReposition = true
 			end
 
 			S:HandleButton(mod.button)
 		end
 
-		if mod.token == "ItemSlots" then
+		if mod.token == 'ItemSlots' then
 			for i, slot in ipairs(mod.slotBtns) do
 				slot:StripTextures()
 				slot:StyleButton(false)
-				slot:SetTemplate("Default", true, true)
+				slot:SetTemplate('Default', true, true)
 
-				slot.texture:SetDrawLayer("BORDER")
+				slot.texture:SetDrawLayer('BORDER')
 				slot.texture:SetInside()
 				slot.texture:SetTexCoord(unpack(E.TexCoords))
 
@@ -122,41 +122,41 @@ S:AddCallbackForAddon("Examiner", "Examiner", function()
 				slot.border.Hide = setSlotBackdropDefault
 
 				if i == 1 then
-					slot:SetPoint("TOPLEFT", 0, 0)
+					slot:SetPoint('TOPLEFT', 0, 0)
 				elseif i == 9 then
-					slot:SetPoint("TOPRIGHT", 0, 0)
+					slot:SetPoint('TOPRIGHT', 0, 0)
 				elseif i == 17 then
-					slot:Point("BOTTOM", -42, 28)
+					slot:Point('BOTTOM', -42, 28)
 				elseif i <= 16 then
-					slot:Point("TOP", mod.slotBtns[i - 1], "BOTTOM", 0, -4)
+					slot:Point('TOP', mod.slotBtns[i - 1], 'BOTTOM', 0, -4)
 				else
-					slot:Point("LEFT", mod.slotBtns[i - 1], "RIGHT", 5, 0)
+					slot:Point('LEFT', mod.slotBtns[i - 1], 'RIGHT', 5, 0)
 				end
 			end
-		elseif mod.token == "Config" then
+		elseif mod.token == 'Config' then
 			skinAzDropdown((mod.page:GetChildren()))
 
 			for i = 2, mod.page:GetNumChildren() do
 				local child = select(i, mod.page:GetChildren())
 				S:HandleCheckBox(child)
 			end
-		elseif mod.token == "Cache" then
+		elseif mod.token == 'Cache' then
 			S:HandleScrollBar(ExaminerCacheScrollScrollBar)
-			ExaminerCacheScrollScrollBar:Point("TOPLEFT", ExaminerCacheScroll, "TOPRIGHT", 3, -19)
-			ExaminerCacheScrollScrollBar:Point("BOTTOMLEFT", ExaminerCacheScroll, "BOTTOMRIGHT", 3, 19)
-		elseif mod.token == "Stats" then
+			ExaminerCacheScrollScrollBar:Point('TOPLEFT', ExaminerCacheScroll, 'TOPRIGHT', 3, -19)
+			ExaminerCacheScrollScrollBar:Point('BOTTOMLEFT', ExaminerCacheScroll, 'BOTTOMRIGHT', 3, 19)
+		elseif mod.token == 'Stats' then
 			for i = 1, 5 do
 				local child = select(i, mod.page:GetChildren())
 
 				child:Size(24)
-				child:SetTemplate("Transparent")
+				child:SetTemplate('Transparent')
 
 				if i == 1 then
-					child:Point("TOPLEFT", 58, -9)
+					child:Point('TOPLEFT', 58, -9)
 				end
 
 				child.texture:SetInside()
-				child.texture:SetDrawLayer("ARTWORK")
+				child.texture:SetDrawLayer('ARTWORK')
 
 				if i == 3 then		-- Arcane
 					-- texWidth, texHeight, cropWidth, cropHeight, offsetX, offsetY = 32, 256, 18, 18, 8, 64
@@ -177,27 +177,27 @@ S:AddCallbackForAddon("Examiner", "Examiner", function()
 			end
 
 			S:HandleScrollBar(ExaminerStatScrollScrollBar)
-			ExaminerStatScrollScrollBar:Point("TOPLEFT", ExaminerStatScroll, "TOPRIGHT", 10, -20)
-			ExaminerStatScrollScrollBar:Point("BOTTOMLEFT", ExaminerStatScroll, "BOTTOMRIGHT", 10, 20)
-		elseif mod.token == "PvP" then
+			ExaminerStatScrollScrollBar:Point('TOPLEFT', ExaminerStatScroll, 'TOPRIGHT', 10, -20)
+			ExaminerStatScrollScrollBar:Point('BOTTOMLEFT', ExaminerStatScroll, 'BOTTOMRIGHT', 10, 20)
+		elseif mod.token == 'PvP' then
 			for i = 2, 4 do
 				local child = select(i, mod.page:GetChildren())
-				child:SetTemplate("Transparent")
+				child:SetTemplate('Transparent')
 			end
-		elseif mod.token == "Feats" then
+		elseif mod.token == 'Feats' then
 			skinAzDropdown((mod.page:GetChildren()))
 
 			S:HandleScrollBar(ExaminerFeatsScrollScrollBar)
-			ExaminerFeatsScrollScrollBar:Point("TOPLEFT", ExaminerFeatsScroll, "TOPRIGHT", 6, -19)
-			ExaminerFeatsScrollScrollBar:Point("BOTTOMLEFT", ExaminerFeatsScroll, "BOTTOMRIGHT", 6, 19)
-		elseif mod.token == "Talents" then
+			ExaminerFeatsScrollScrollBar:Point('TOPLEFT', ExaminerFeatsScroll, 'TOPRIGHT', 6, -19)
+			ExaminerFeatsScrollScrollBar:Point('BOTTOMLEFT', ExaminerFeatsScroll, 'BOTTOMRIGHT', 6, 19)
+		elseif mod.token == 'Talents' then
 			for i = 1, MAX_TALENT_TABS do
-				local tab = _G["ExaminerTab"..i]
+				local tab = _G['ExaminerTab'..i]
 				tab:StripTextures()
-				tab:CreateBackdrop("Default", true)
+				tab:CreateBackdrop('Default', true)
 
-				tab.backdrop:Point("TOPLEFT", 2, -7)
-				tab.backdrop:Point("BOTTOMRIGHT", -1, -1)
+				tab.backdrop:Point('TOPLEFT', 2, -7)
+				tab.backdrop:Point('BOTTOMRIGHT', -1, -1)
 
 				S:SetBackdropHitRect(tab)
 			end
@@ -206,29 +206,29 @@ S:AddCallbackForAddon("Examiner", "Examiner", function()
 				if i > 40 then break end
 
 				button:StripTextures()
-				button:SetTemplate("Default")
+				button:SetTemplate('Default')
 				button:StyleButton()
 
 				button.icon:SetInside()
 				button.icon:SetTexCoord(unpack(E.TexCoords))
-				button.icon:SetDrawLayer("ARTWORK")
+				button.icon:SetDrawLayer('ARTWORK')
 
 				button.slot:Hide()
 				button.rankBorder:Hide()
 
-				button.rank:FontTemplate(nil, 12, "OUTLINE")
+				button.rank:FontTemplate(nil, 12, 'OUTLINE')
 			end
 
 			S:HandleScrollBar(ExaminerTalentsScrollChildScrollBar)
-			ExaminerTalentsScrollChildScrollBar:Point("TOPLEFT", ExaminerTalentsScrollChild, "TOPRIGHT", 4, -18)
-			ExaminerTalentsScrollChildScrollBar:Point("BOTTOMLEFT", ExaminerTalentsScrollChild, "BOTTOMRIGHT", 4, 17)
+			ExaminerTalentsScrollChildScrollBar:Point('TOPLEFT', ExaminerTalentsScrollChild, 'TOPRIGHT', 4, -18)
+			ExaminerTalentsScrollChildScrollBar:Point('BOTTOMLEFT', ExaminerTalentsScrollChild, 'BOTTOMRIGHT', 4, 17)
 
 			ExaminerTalentsScrollChild:ClearAllPoints()
-			ExaminerTalentsScrollChild:Point("TOPLEFT", 1, -1)
-			ExaminerTalentsScrollChild:Point("BOTTOMRIGHT", -1, 2)
+			ExaminerTalentsScrollChild:Point('TOPLEFT', 1, -1)
+			ExaminerTalentsScrollChild:Point('BOTTOMRIGHT', -1, 2)
 		end
 	end
 
-	AS:SkinLibrary("AzDialog")
-	AS:SkinLibrary("AzDropDown")
+	AS:SkinLibrary('AzDialog')
+	AS:SkinLibrary('AzDropDown')
 end)
