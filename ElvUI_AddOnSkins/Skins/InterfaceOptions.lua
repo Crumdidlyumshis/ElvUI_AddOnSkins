@@ -111,15 +111,53 @@ local skinTypes = {
 	Frame = SkinFrame
 }
 
-local function SkinChildren(frame)
+local function UpdateBackdropColor(backdrop)
+	local r, g, b, a = backdrop:GetBackdropColor()
+	backdrop.fill:SetTexture(r, g, b, a)
+end
+
+local function UpdateBackdropBorderColor(backdrop)
+	local r, g, b, a = backdrop:GetBackdropBorderColor()
+	backdrop.border:SetTexture(r, g, b, a)
+end
+
+-- In a scroll frame the backdrop is drawn over its parent and hides the text and checks,
+-- so there the parent draws it and the backdrop only keeps the size.
+local function FlattenBackdrop(frame)
+	local backdrop = frame.backdrop
+	if not backdrop or backdrop.fill then return end
+
+	backdrop.border = frame:CreateTexture(nil, 'BACKGROUND')
+	backdrop.border:SetAllPoints(backdrop)
+
+	backdrop.fill = frame:CreateTexture(nil, 'BORDER')
+	backdrop.fill:SetInside(backdrop)
+
+	UpdateBackdropColor(backdrop)
+	UpdateBackdropBorderColor(backdrop)
+
+	hooksecurefunc(backdrop, 'SetBackdropColor', UpdateBackdropColor)
+	hooksecurefunc(backdrop, 'SetBackdropBorderColor', UpdateBackdropBorderColor)
+
+	backdrop:SetAlpha(0)
+end
+
+local function SkinChildren(frame, inScroll)
+	local scrollChild = frame:IsObjectType('ScrollFrame') and frame:GetScrollChild()
+
 	for _, child in next, { frame:GetChildren() } do
 		if not child.obj then -- AceGUI widgets have their own skin
+			local childInScroll = inScroll or child == scrollChild
 			local skin = skinTypes[child:GetObjectType()]
 			if skin then
 				skin(child)
+
+				if childInScroll then
+					FlattenBackdrop(child)
+				end
 			end
 
-			SkinChildren(child)
+			SkinChildren(child, childInScroll)
 		end
 	end
 end
