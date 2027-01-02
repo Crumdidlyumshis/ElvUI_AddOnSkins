@@ -85,7 +85,7 @@ local function SkinSlider(slider)
 	end
 
 	if up then
-		S:HandleScrollBar(slider)
+		S:HandleTrimScrollBar(slider)
 	elseif HasBackdrop(slider, 'bgFile', 'ui%-sliderbar%-background') then
 		S:HandleSliderFrame(slider)
 	end
@@ -133,7 +133,8 @@ local function IsAddOnPage(panel)
 end
 
 function AS:SkinOptionsPage(panel)
-	if panel.obj or not IsAddOnPage(panel) then return end
+	if panel.obj then return end
+	if panel:GetName() and not IsAddOnPage(panel) then return end -- the pages of the game have a name, pages added to its list by a client mod don't
 
 	SkinChildren(panel)
 	E:Delay(0.05, SkinChildren, panel) -- some pages are only filled after they are shown

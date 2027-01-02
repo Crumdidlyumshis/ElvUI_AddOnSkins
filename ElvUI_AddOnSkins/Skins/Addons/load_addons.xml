@@ -100,6 +100,7 @@
 	<Script file="LootWonAlert.lua"/>
 	<Script file="LootHistory.lua"/>
 	<Script file="Ludwig.lua"/>
+	<Script file="LuxShoulderCam.lua"/>
 	<Script file="RaidBrowser.lua"/>
 	<Script file="AwesomeCVar.lua"/>
 	<Script file="ViragDevTool.lua"/>

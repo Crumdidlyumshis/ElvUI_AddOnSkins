@@ -115,6 +115,7 @@ local addonList = {
 	"LootWonAlert",
 	"LootHistory",
 	"Ludwig",
+	"LuxShoulderCam",
 	"RaidBrowser",
 	"AwesomeCVar",
 	"ViragDevTool",
