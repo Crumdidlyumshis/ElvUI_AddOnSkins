@@ -1,5 +1,5 @@
 local E, L, V, P, G = unpack(ElvUI)
-local AS = E:GetModule("AddOnSkins")
+local AS = E:GetModule('AddOnSkins')
 
 local ipairs = ipairs
 local select = select
@@ -68,14 +68,14 @@ end
 function AS:FindFrameBySizeChild(childTypes, width, height)
 	if not childTypes then return end
 
-	local singleChild = type(childTypes) == "string"
+	local singleChild = type(childTypes) == 'string'
 	local obj = EnumerateFrames()
 
 	width = E:Round(width)
 	height = E:Round(height)
 
 	while obj do
-		if obj.IsObjectType and obj:IsObjectType("Frame") and (not (obj:GetName() and obj:GetParent())) then
+		if obj.IsObjectType and obj:IsObjectType('Frame') and (not (obj:GetName() and obj:GetParent())) then
 			if E:Round(obj:GetWidth()) == width and E:Round(obj:GetHeight()) == height then
 				local childs = {}
 
@@ -121,7 +121,7 @@ function AS:FindFrameByPoint(point1, relativeTo, point2, x, y, multipleFrames)
 	y = E:Round(y)
 
 	while obj do
-		if obj.IsObjectType and obj:IsObjectType("Frame") and (not (obj:GetName() and obj:GetParent())) then
+		if obj.IsObjectType and obj:IsObjectType('Frame') and (not (obj:GetName() and obj:GetParent())) then
 			childPoint1, childParent, childPoint2, childX, childY = obj:GetPoint()
 			childX = childX and E:Round(childX) or 0
 			childY = childY and E:Round(childY) or 0

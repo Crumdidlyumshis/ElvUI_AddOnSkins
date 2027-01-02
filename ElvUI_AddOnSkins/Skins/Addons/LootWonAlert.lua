@@ -1,5 +1,5 @@
 local E, L, V, P, G = unpack(ElvUI)
-local S = E:GetModule("Skins")
+local S = E:GetModule('Skins')
 
 local select = select
 local unpack = unpack
@@ -11,7 +11,7 @@ local hooksecurefunc = hooksecurefunc
 -- LootWonAlert 1.3
 -- https://gitlab.com/Artur91425/LootWonAlert
 
-S:AddCallbackForAddon("LootWonAlert", "LootWonAlert", function()
+S:AddCallbackForAddon('LootWonAlert', 'LootWonAlert', function()
 	if not E.private.addOnSkins.LootWonAlert then return end
 
 	local function skinFrame(frame)
@@ -21,32 +21,32 @@ S:AddCallbackForAddon("LootWonAlert", "LootWonAlert", function()
 		frame.Background:Hide()
 		frame.lootItem.IconBorder:Hide()
 
-		frame:CreateBackdrop("Transparent")
-		frame.backdrop:Point("TOPLEFT", 0, -6)
-		frame.backdrop:Point("BOTTOMRIGHT", 0, 6)
+		frame:CreateBackdrop('Transparent')
+		frame.backdrop:Point('TOPLEFT', 0, -6)
+		frame.backdrop:Point('BOTTOMRIGHT', 0, 6)
 
 		S:SetBackdropHitRect(frame)
 
 		frame.glow:Size(336, 116)
 
 		frame.shine:Size(158, 66)
-		frame.shine:Point("TOPLEFT", -10, -12)
+		frame.shine:Point('TOPLEFT', -10, -12)
 
-		frame.lootItem:SetTemplate("Transparent")
-		frame.lootItem:Point("TOPLEFT", 12, -18)
+		frame.lootItem:SetTemplate('Transparent')
+		frame.lootItem:Point('TOPLEFT', 12, -18)
 
-		frame.lootItem.Icon:CreateBackdrop("Transparent")
+		frame.lootItem.Icon:CreateBackdrop('Transparent')
 
 		frame.isSkinned = true
 	end
 
-	S:RawHook("LootWonAlertFrame_Create", function(self, ...)
+	S:RawHook('LootWonAlertFrame_Create', function(self, ...)
 		local frame = S.hooks.LootWonAlertFrame_Create(self, ...)
 		skinFrame(frame)
 		return frame
 	end)
 
-	hooksecurefunc("LootWonAlertFrame_SetUp", function(self, itemLink)
+	hooksecurefunc('LootWonAlertFrame_SetUp', function(self, itemLink)
 		if itemLink then
 			local quality = select(3, GetItemInfo(itemLink))
 			if quality then
@@ -64,11 +64,11 @@ S:AddCallbackForAddon("LootWonAlert", "LootWonAlert", function()
 
 	do
 		local i = 1
-		local frame = _G["LootWonAlertFrame"..i]
+		local frame = _G['LootWonAlertFrame'..i]
 		while frame do
 			skinFrame(frame)
 			i = i + 1
-			frame = _G["LootWonAlertFrame"..i]
+			frame = _G['LootWonAlertFrame'..i]
 		end
 	end
 end)

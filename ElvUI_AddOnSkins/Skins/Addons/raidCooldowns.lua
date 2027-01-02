@@ -1,8 +1,8 @@
 local E, L, V, P, G = unpack(ElvUI)
-local S = E:GetModule("Skins")
-local AS = E:GetModule("AddOnSkins")
+local S = E:GetModule('Skins')
+local AS = E:GetModule('AddOnSkins')
 
-if not AS:IsAddonLODorEnabled("RaidCooldowns") then return end
+if not AS:IsAddonLODorEnabled('RaidCooldowns') then return end
 
 local ceil = math.ceil
 local format = string.format
@@ -15,20 +15,20 @@ local SendChatMessage = SendChatMessage
 -- RaidCooldowns 3.3.5
 -- https://www.wowace.com/projects/raid-cooldowns/files/441967
 
-S:AddCallbackForAddon("RaidCooldowns", "RaidCooldowns", function()
+S:AddCallbackForAddon('RaidCooldowns', 'RaidCooldowns', function()
 	if not E.private.addOnSkins.RaidCooldowns then return end
 
-	local RaidCooldowns = LibStub("AceAddon-3.0"):GetAddon("RaidCooldowns", true)
+	local RaidCooldowns = LibStub('AceAddon-3.0'):GetAddon('RaidCooldowns', true)
 	if not RaidCooldowns then return end
 
-	local Display = RaidCooldowns:GetModule("Display", true)
+	local Display = RaidCooldowns:GetModule('Display', true)
 	if not Display then return end
 
-	if Display.db.profile.texture == "Smooth v2" and LibStub("LibSharedMedia-3.0"):Fetch("statusbar", Display.db.profile.texture) == "Interface\\TargetingFrame\\UI-StatusBar" then
-		Display.db.profile.texture = "Blizzard"
+	if Display.db.profile.texture == 'Smooth v2' and LibStub('LibSharedMedia-3.0'):Fetch('statusbar', Display.db.profile.texture) == 'Interface\\TargetingFrame\\UI-StatusBar' then
+		Display.db.profile.texture = 'Blizzard'
 	end
 	if not Display.db.profile.fontFace then
-		Display.db.profile.fontFace = "PT Sans Narrow"
+		Display.db.profile.fontFace = 'PT Sans Narrow'
 	end
 
 	Display.configOptions.args.display.args.height.max = 30
@@ -38,32 +38,32 @@ S:AddCallbackForAddon("RaidCooldowns", "RaidCooldowns", function()
 
 		local parent = self:GetParent()
 		if parent.value > 0 then
-			SendChatMessage(format("%s: %s %s", parent.caster, GetSpellInfo(parent.spellId), format(ITEM_COOLDOWN_TOTAL, format("%.2d:%.2d", parent.value / 60 % 60, ceil(parent.value % 60)))), "RAID")
+			SendChatMessage(format('%s: %s %s', parent.caster, GetSpellInfo(parent.spellId), format(ITEM_COOLDOWN_TOTAL, format('%.2d:%.2d', parent.value / 60 % 60, ceil(parent.value % 60)))), 'RAID')
 		end
 	end
 
 	local function HookTimerGroup(frame)
-		S:RawHook(frame, "NewTimerBar", function(self, ...)
+		S:RawHook(frame, 'NewTimerBar', function(self, ...)
 			local bar, isNew = S.hooks[self].NewTimerBar(self, ...)
 
 			if isNew and not bar.isSkinned then
-				bar.texture:CreateBackdrop("Transparent")
-				bar.texture.backdrop:Point("TOPLEFT", bar, -1, 1)
-				bar.texture.backdrop:Point("BOTTOMRIGHT", bar, 1, -1)
+				bar.texture:CreateBackdrop('Transparent')
+				bar.texture.backdrop:Point('TOPLEFT', bar, -1, 1)
+				bar.texture.backdrop:Point('BOTTOMRIGHT', bar, 1, -1)
 
-				bar.texture:Point("TOPLEFT", 1, 0)
-				bar.texture:Point("BOTTOMLEFT", 1, 0)
+				bar.texture:Point('TOPLEFT', 1, 0)
+				bar.texture:Point('BOTTOMLEFT', 1, 0)
 
 				S:HandleIcon(bar.icon)
 
 				bar.bgtexture:Hide()
 				bar.spark:Kill()
 
-				bar.iconButton = CreateFrame("Button", nil, bar)
-				bar.iconButton:SetPoint("TOPLEFT", bar.icon)
-				bar.iconButton:SetPoint("BOTTOMRIGHT", bar)
-				bar.iconButton:RegisterForClicks("LeftButtonUp")
-				bar.iconButton:SetScript("OnClick", onClick)
+				bar.iconButton = CreateFrame('Button', nil, bar)
+				bar.iconButton:SetPoint('TOPLEFT', bar.icon)
+				bar.iconButton:SetPoint('BOTTOMRIGHT', bar)
+				bar.iconButton:RegisterForClicks('LeftButtonUp')
+				bar.iconButton:SetScript('OnClick', onClick)
 
 				bar.isSkinned = true
 			end
@@ -74,7 +74,7 @@ S:AddCallbackForAddon("RaidCooldowns", "RaidCooldowns", function()
 
 	if RCDD_Anchor then
 		RCDD_Anchor.button:SetBackdrop(nil)
-		RCDD_Anchor.button:CreateBackdrop("Transparent")
+		RCDD_Anchor.button:CreateBackdrop('Transparent')
 		RCDD_Anchor.spacing = E.Border
 
 		HookTimerGroup(RCDD_Anchor)
@@ -82,11 +82,11 @@ S:AddCallbackForAddon("RaidCooldowns", "RaidCooldowns", function()
 
 	HookTimerGroup(Display)
 
-	S:RawHook(Display, "NewBarGroup", function(self, ...)
+	S:RawHook(Display, 'NewBarGroup', function(self, ...)
 		local list = S.hooks[self].NewBarGroup(self, ...)
 
 		list.button:SetBackdrop(nil)
-		list.button:CreateBackdrop("Transparent")
+		list.button:CreateBackdrop('Transparent')
 		list.spacing = E.Border
 
 		return list

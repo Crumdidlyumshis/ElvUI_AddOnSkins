@@ -72,7 +72,13 @@ S:AddCallbackForAddon('LootHistory', 'LootHistory', function()
 	resizeButton.text = resizeText
 
 	_G.LootHistoryFrameScrollFrame:StripTextures()
-	S:HandleScrollBar(_G.LootHistoryFrameScrollFrameScrollBar)
+	S:HandleTrimScrollBar(_G.LootHistoryFrameScrollFrameScrollBar)
+
+	-- the option the addon adds to the Controls page of the Interface options
+	local autoOpen = _G.InterfaceOptionsControlsPanelAutoOpenLootHistory
+	if autoOpen then
+		S:HandleCheckBox(autoOpen)
+	end
 
 	hooksecurefunc('LootHistoryFrame_FullUpdate', UpdateLoots)
 	UpdateLoots(LootHistoryFrame)

@@ -1,8 +1,8 @@
 local E, L, V, P, G = unpack(ElvUI)
-local S = E:GetModule("Skins")
-local AS = E:GetModule("AddOnSkins")
+local S = E:GetModule('Skins')
+local AS = E:GetModule('AddOnSkins')
 
-if not AS:IsAddonLODorEnabled("Talented") then return end
+if not AS:IsAddonLODorEnabled('Talented') then return end
 
 local unpack = unpack
 
@@ -13,13 +13,13 @@ local function SkinSpecTabs()
 	local tabs = Talented.tabs
 	if not tabs or tabs.isSkinned then return end
 
-	tabs:Point("TOPLEFT", TalentedFrame, "TOPRIGHT", -1, -40)
+	tabs:Point('TOPLEFT', TalentedFrame, 'TOPRIGHT', -1, -40)
 
-	for _, tab in ipairs({"spec1", "spec2", "petspec1"}) do
+	for _, tab in ipairs({'spec1', 'spec2', 'petspec1'}) do
 		tab = tabs[tab]
-		tab:SetTemplate("Default")
+		tab:SetTemplate('Default')
 		tab:StyleButton()
-		tab:DisableDrawLayer("BACKGROUND")
+		tab:DisableDrawLayer('BACKGROUND')
 		tab:GetNormalTexture():SetInside(tab.backdrop)
 		tab:GetNormalTexture():SetTexCoord(unpack(E.TexCoords))
 	end
@@ -30,26 +30,26 @@ end
 local function SkinGlyphFrame()
 	if not TalentedGlyphs or TalentedGlyphs.isSkinned then return end
 
-	TalentedGlyphs:CreateBackdrop("Transparent")
-	TalentedGlyphs.backdrop:Point("TOPLEFT", 11, -12)
-	TalentedGlyphs.backdrop:Point("BOTTOMRIGHT", -32, 76)
+	TalentedGlyphs:CreateBackdrop('Transparent')
+	TalentedGlyphs.backdrop:Point('TOPLEFT', 11, -12)
+	TalentedGlyphs.backdrop:Point('BOTTOMRIGHT', -32, 76)
 	TalentedGlyphs:SetHitRectInsets(0, 0, 0, 0)
 
 	S:SetBackdropHitRect(TalentedGlyphs, TalentedGlyphs.backdrop, true)
 
 	S:HandleCloseButton(TalentedGlyphs.close)
 
-	TalentedGlyphs.title:Point("TOP", 0, -15)
+	TalentedGlyphs.title:Point('TOP', 0, -15)
 
 	TalentedGlyphs.portrait:Hide()
 
-	TalentedGlyphs.background:SetDrawLayer("ARTWORK")
+	TalentedGlyphs.background:SetDrawLayer('ARTWORK')
 	TalentedGlyphs.background:Size(323, 349)
-	TalentedGlyphs.background:Point("TOPLEFT", 20, -59)
+	TalentedGlyphs.background:Point('TOPLEFT', 20, -59)
 	TalentedGlyphs.background:CreateBackdrop()
 
 
-	TalentedGlyphs.glow:SetDrawLayer("OVERLAY")
+	TalentedGlyphs.glow:SetDrawLayer('OVERLAY')
 	TalentedGlyphs.glow:SetAllPoints(TalentedGlyphs.background)
 
 	-- texWidth, texHeight, cropWidth, cropHeight, offsetX, offsetY = 512, 512, 315, 340, 21, 72
@@ -60,22 +60,22 @@ local function SkinGlyphFrame()
 
 	local glyphBGScale = 1.0253968
 	local glyphPositions = {
-		{"CENTER", -1, 126},
-		{"CENTER", -1, -119},
-		{"TOPLEFT", 8, -62},
-		{"BOTTOMRIGHT", -10, 70},
-		{"TOPRIGHT", -8, -62},
-		{"BOTTOMLEFT", 7, 70}
+		{'CENTER', -1, 126},
+		{'CENTER', -1, -119},
+		{'TOPLEFT', 8, -62},
+		{'BOTTOMRIGHT', -10, 70},
+		{'TOPRIGHT', -8, -62},
+		{'BOTTOMLEFT', 7, 70}
 	}
 
 	local slotAnimations = {}
 	local TOPLEFT, TOP, TOPRIGHT, BOTTOMRIGHT, BOTTOM, BOTTOMLEFT = 3, 1, 5, 4, 2, 6
-	slotAnimations[TOPLEFT] = {["point"] = "CENTER", ["xStart"] = -13, ["xStop"] = -85, ["yStart"] = 17, ["yStop"] = 60}
-	slotAnimations[TOP] = {["point"] = "CENTER", ["xStart"] = -13, ["xStop"] = -13, ["yStart"] = 17, ["yStop"] = 100}
-	slotAnimations[TOPRIGHT] = {["point"] = "CENTER", ["xStart"] = -13, ["xStop"] = 59, ["yStart"] = 17, ["yStop"] = 60}
-	slotAnimations[BOTTOM] = {["point"] = "CENTER", ["xStart"] = -13, ["xStop"] = -13, ["yStart"] = 17, ["yStop"] = -64}
-	slotAnimations[BOTTOMLEFT] = {["point"] = "CENTER", ["xStart"] = -13, ["xStop"] = -87, ["yStart"] = 18, ["yStop"] = -27}
-	slotAnimations[BOTTOMRIGHT] = {["point"] = "CENTER", ["xStart"] = -13, ["xStop"] = 61, ["yStart"] = 18, ["yStop"] = -27}
+	slotAnimations[TOPLEFT] = {['point'] = 'CENTER', ['xStart'] = -13, ['xStop'] = -85, ['yStart'] = 17, ['yStop'] = 60}
+	slotAnimations[TOP] = {['point'] = 'CENTER', ['xStart'] = -13, ['xStop'] = -13, ['yStart'] = 17, ['yStop'] = 100}
+	slotAnimations[TOPRIGHT] = {['point'] = 'CENTER', ['xStart'] = -13, ['xStop'] = 59, ['yStart'] = 17, ['yStop'] = 60}
+	slotAnimations[BOTTOM] = {['point'] = 'CENTER', ['xStart'] = -13, ['xStop'] = -13, ['yStart'] = 17, ['yStop'] = -64}
+	slotAnimations[BOTTOMLEFT] = {['point'] = 'CENTER', ['xStart'] = -13, ['xStop'] = -87, ['yStart'] = 18, ['yStop'] = -27}
+	slotAnimations[BOTTOMRIGHT] = {['point'] = 'CENTER', ['xStart'] = -13, ['xStop'] = 61, ['yStart'] = 18, ['yStop'] = -27}
 
 	for _, animData in ipairs(slotAnimations) do
 		animData.xStart = animData.xStart + 3
@@ -94,18 +94,18 @@ local function SkinGlyphFrame()
 		glyph:Point(point, TalentedGlyphs.background.backdrop, x, y)
 
 		local animation = slotAnimations[glyphID]
-		glyph.sparkle:SetDrawLayer("OVERLAY")
+		glyph.sparkle:SetDrawLayer('OVERLAY')
 		glyph.sparkle:Point(animation.point, animation.xStart, animation.yStart)
 		glyph.sparkle.anim.translation:SetOffset(animation.xStop - animation.xStart, animation.yStop - animation.yStart)
 	end
 
 	S:HandleCheckBox(TalentedGlyphs.checkbox)
-	TalentedGlyphs.checkbox:Point("BOTTOMLEFT", 15, 80)
+	TalentedGlyphs.checkbox:Point('BOTTOMLEFT', 15, 80)
 
 	TalentedGlyphs.isSkinned = true
 end
 
-S:AddCallbackForAddon("Talented", "Talented", function()
+S:AddCallbackForAddon('Talented', 'Talented', function()
 	if not E.private.addOnSkins.Talented then return end
 
 	local function SkinButton(button)
@@ -115,9 +115,9 @@ S:AddCallbackForAddon("Talented", "Talented", function()
 		button.right:Kill()
 	end
 
-	S:SecureHook(Talented, "CreateBaseFrame", function()
+	S:SecureHook(Talented, 'CreateBaseFrame', function()
 		TalentedFrame:StripTextures()
-		TalentedFrame:SetTemplate("Transparent")
+		TalentedFrame:SetTemplate('Transparent')
 
 		S:HandleCloseButton(TalentedFrame.close, TalentedFrame)
 
@@ -126,10 +126,10 @@ S:AddCallbackForAddon("Talented", "Talented", function()
 		SkinButton(TalentedFrame.bglyphs)
 		SkinButton(TalentedFrame.bactivate)
 
-		TalentedFrame.bactivate:Point("BOTTOM", TalentedFrame, 0, 3)
+		TalentedFrame.bactivate:Point('BOTTOM', TalentedFrame, 0, 3)
 
 		TalentedFrame.editname:Height(18)
-		TalentedFrame.editname:DisableDrawLayer("BACKGROUND")
+		TalentedFrame.editname:DisableDrawLayer('BACKGROUND')
 		S:HandleEditBox(TalentedFrame.editname)
 
 		S:HandleCheckBox(TalentedFrame.checkbox)
@@ -137,26 +137,26 @@ S:AddCallbackForAddon("Talented", "Talented", function()
 		-- All-In-One creates the spec tabs with the base frame
 		SkinSpecTabs()
 
-		S:Unhook(Talented, "CreateBaseFrame")
+		S:Unhook(Talented, 'CreateBaseFrame')
 	end)
 
-	S:RawHook(Talented, "MakeButton", function(self, parent)
+	S:RawHook(Talented, 'MakeButton', function(self, parent)
 		local button = S.hooks[self].MakeButton(self, parent)
 
 		if not button.isSkinned then
-			button:SetTemplate("Default")
+			button:SetTemplate('Default')
 			button:StyleButton()
 
-			button:DisableDrawLayer("BACKGROUND")
+			button:DisableDrawLayer('BACKGROUND')
 			button:SetNormalTexture(nil)
 			button.SetNormalTexture = E.noop
 
 			button.texture:SetInside(button)
 			button.texture:SetTexCoord(unpack(E.TexCoords))
-			button.texture:SetDrawLayer("ARTWORK")
+			button.texture:SetDrawLayer('ARTWORK')
 
-			button.rank:FontTemplate(nil, 12, "OUTLINE")
-			button.rank:Point("CENTER", button, "BOTTOMRIGHT", 2, 0)
+			button.rank:FontTemplate(nil, 12, 'OUTLINE')
+			button.rank:Point('CENTER', button, 'BOTTOMRIGHT', 2, 0)
 			button.rank.texture:Kill()
 
 			button.isSkinned = true
@@ -165,12 +165,12 @@ S:AddCallbackForAddon("Talented", "Talented", function()
 		return button
 	end)
 
-	S:RawHook(Talented, "GetButtonTarget", function(self, button)
+	S:RawHook(Talented, 'GetButtonTarget', function(self, button)
 		local target = S.hooks[self].GetButtonTarget(self, button)
 
 		if not target.isSkinned then
-			target:FontTemplate(nil, 12, "OUTLINE")
-			target:Point("CENTER", button, "TOPRIGHT", 2, 0)
+			target:FontTemplate(nil, 12, 'OUTLINE')
+			target:Point('CENTER', button, 'TOPRIGHT', 2, 0)
 			target.texture:Kill()
 
 			target.isSkinned = true
@@ -179,7 +179,7 @@ S:AddCallbackForAddon("Talented", "Talented", function()
 		return target
 	end)
 
-	S:RawHook(Talented, "MakeTalentFrame", function(self, parent, width, height)
+	S:RawHook(Talented, 'MakeTalentFrame', function(self, parent, width, height)
 		local tree = S.hooks[self].MakeTalentFrame(self, parent, width, height)
 
 		if not tree.isSkinned then
@@ -198,27 +198,27 @@ S:AddCallbackForAddon("Talented", "Talented", function()
 		if TalentedGlyphs then
 			SkinGlyphFrame()
 		else
-			hooksecurefunc(Talented, "CreateGlyphFrame", SkinGlyphFrame)
-			hooksecurefunc(Talented, "OpenGlyphFrame", SkinGlyphFrame)
-			hooksecurefunc(Talented, "USE_GLYPH", SkinGlyphFrame)
+			hooksecurefunc(Talented, 'CreateGlyphFrame', SkinGlyphFrame)
+			hooksecurefunc(Talented, 'OpenGlyphFrame', SkinGlyphFrame)
+			hooksecurefunc(Talented, 'USE_GLYPH', SkinGlyphFrame)
 		end
 	end
 
-	AS:SkinLibrary("Dewdrop-2.0")
+	AS:SkinLibrary('Dewdrop-2.0')
 end)
 
-S:AddCallbackForAddon("Talented_GlyphFrame", "Talented_GlyphFrame", function()
+S:AddCallbackForAddon('Talented_GlyphFrame', 'Talented_GlyphFrame', function()
 	if not E.private.addOnSkins.Talented then return end
 
 	SkinGlyphFrame()
 end)
 
-S:AddCallbackForAddon("Talented_SpecTabs", "Talented_SpecTabs", function()
+S:AddCallbackForAddon('Talented_SpecTabs', 'Talented_SpecTabs', function()
 	if not E.private.addOnSkins.Talented then return end
 
 	if Talented.base then
 		SkinSpecTabs()
 	else
-		hooksecurefunc(Talented, "CreateBaseFrame", SkinSpecTabs)
+		hooksecurefunc(Talented, 'CreateBaseFrame', SkinSpecTabs)
 	end
 end)

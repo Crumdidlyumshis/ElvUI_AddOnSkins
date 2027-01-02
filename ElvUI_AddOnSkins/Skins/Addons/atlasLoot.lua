@@ -1,8 +1,8 @@
 local E, L, V, P, G = unpack(ElvUI)
-local S = E:GetModule("Skins")
-local AS = E:GetModule("AddOnSkins")
+local S = E:GetModule('Skins')
+local AS = E:GetModule('AddOnSkins')
 
-if not AS:IsAddonLODorEnabled("AtlasLoot") then return end
+if not AS:IsAddonLODorEnabled('AtlasLoot') then return end
 
 local select = select
 local unpack = unpack
@@ -10,11 +10,11 @@ local unpack = unpack
 -- AtlasLoot Enhanced 5.11.04
 -- https://www.curseforge.com/wow/addons/atlasloot-enhanced/files/445202
 
-S:AddCallbackForAddon("AtlasLoot", "AtlasLoot", function()
+S:AddCallbackForAddon('AtlasLoot', 'AtlasLoot', function()
 	if not E.private.addOnSkins.AtlasLoot then return end
 
-	AtlasLootTooltip:HookScript("OnShow", function(self)
-		self:SetTemplate("Transparent", nil, true)
+	AtlasLootTooltip:HookScript('OnShow', function(self)
+		self:SetTemplate('Transparent', nil, true)
 
 		local r, g, b = self:GetBackdropColor()
 		self:SetBackdropColor(r, g, b, E.db.tooltip.colorAlpha)
@@ -29,7 +29,7 @@ S:AddCallbackForAddon("AtlasLoot", "AtlasLoot", function()
 	end)
 
 	AtlasLootDefaultFrame:StripTextures()
-	AtlasLootDefaultFrame:SetTemplate("Transparent")
+	AtlasLootDefaultFrame:SetTemplate('Transparent')
 
 	S:HandleCloseButton(AtlasLootDefaultFrame_CloseButton, AtlasLootDefaultFrame)
 
@@ -39,7 +39,7 @@ S:AddCallbackForAddon("AtlasLoot", "AtlasLoot", function()
 	S:HandleButton(AtlasLootDefaultFrame_SubMenu)
 
 	AtlasLootDefaultFrame_LootBackground_Back:SetTexture()
-	AtlasLootDefaultFrame_LootBackground:SetTemplate("Transparent")
+	AtlasLootDefaultFrame_LootBackground:SetTemplate('Transparent')
 
 	S:HandleButton(AtlasLootDefaultFrame_Preset1)
 	S:HandleButton(AtlasLootDefaultFrame_Preset2)
@@ -53,36 +53,36 @@ S:AddCallbackForAddon("AtlasLoot", "AtlasLoot", function()
 	S:HandleButton(AtlasLootDefaultFrameSearchClearButton)
 	S:HandleButton(AtlasLootDefaultFrameLastResultButton)
 
-	AtlasLootDefaultFrame_Options:Point("TOPLEFT", 43, -11)
-	AtlasLootDefaultFrame_LoadModules:Point("TOPRIGHT", -42, -11)
+	AtlasLootDefaultFrame_Options:Point('TOPLEFT', 43, -11)
+	AtlasLootDefaultFrame_LoadModules:Point('TOPRIGHT', -42, -11)
 
-	AtlasLootDefaultFrame_Preset1:Point("BOTTOMLEFT", 83, 59)
+	AtlasLootDefaultFrame_Preset1:Point('BOTTOMLEFT', 83, 59)
 
 	AtlasLootDefaultFrameSearchBox:Height(22)
-	AtlasLootDefaultFrameSearchBox:Point("BOTTOM", AtlasLootDefaultFrame, "BOTTOM", -83, 29)
+	AtlasLootDefaultFrameSearchBox:Point('BOTTOM', AtlasLootDefaultFrame, 'BOTTOM', -83, 29)
 
-	AtlasLootDefaultFrameSearchButton:Point("LEFT", AtlasLootDefaultFrameSearchBox, "RIGHT", 6, 0)
+	AtlasLootDefaultFrameSearchButton:Point('LEFT', AtlasLootDefaultFrameSearchBox, 'RIGHT', 6, 0)
 
 	AtlasLootDefaultFrameSearchOptionsButton:Size(24)
-	AtlasLootDefaultFrameSearchOptionsButton:Point("LEFT", AtlasLootDefaultFrameSearchButton, "RIGHT", 5, 0)
-	AtlasLootDefaultFrameSearchClearButton:Point("LEFT", AtlasLootDefaultFrameSearchOptionsButton, "RIGHT", 5, 0)
-	AtlasLootDefaultFrameLastResultButton:Point("LEFT", AtlasLootDefaultFrameSearchClearButton, "RIGHT", 5, 0)
-	AtlasLootDefaultFrameWishListButton:Point("RIGHT", AtlasLootDefaultFrameSearchBox, "LEFT", -6, 0)
+	AtlasLootDefaultFrameSearchOptionsButton:Point('LEFT', AtlasLootDefaultFrameSearchButton, 'RIGHT', 5, 0)
+	AtlasLootDefaultFrameSearchClearButton:Point('LEFT', AtlasLootDefaultFrameSearchOptionsButton, 'RIGHT', 5, 0)
+	AtlasLootDefaultFrameLastResultButton:Point('LEFT', AtlasLootDefaultFrameSearchClearButton, 'RIGHT', 5, 0)
+	AtlasLootDefaultFrameWishListButton:Point('RIGHT', AtlasLootDefaultFrameSearchBox, 'LEFT', -6, 0)
 
-	AtlasLootDefaultFrame_Notice:Point("BOTTOM", 0, 9)
+	AtlasLootDefaultFrame_Notice:Point('BOTTOM', 0, 9)
 
 	S:HandleCloseButton(AtlasLootItemsFrame_CloseButton)
 
 	S:HandleButton(AtlasLootInfoHidePanel)
 
 	for i = 1, 30 do
-		_G["AtlasLootItem_" .. i .. "_Icon"]:SetTexCoord(unpack(E.TexCoords))
-		_G["AtlasLootItem_" .. i]:CreateBackdrop("Default")
-		_G["AtlasLootItem_" .. i].backdrop:SetOutside(_G["AtlasLootItem_" .. i .. "_Icon"])
+		_G['AtlasLootItem_' .. i .. '_Icon']:SetTexCoord(unpack(E.TexCoords))
+		_G['AtlasLootItem_' .. i]:CreateBackdrop('Default')
+		_G['AtlasLootItem_' .. i].backdrop:SetOutside(_G['AtlasLootItem_' .. i .. '_Icon'])
 
-		_G["AtlasLootMenuItem_" .. i .. "_Icon"]:SetTexCoord(unpack(E.TexCoords))
-		_G["AtlasLootMenuItem_" .. i]:CreateBackdrop("Default")
-		_G["AtlasLootMenuItem_" .. i].backdrop:SetOutside(_G["AtlasLootMenuItem_" .. i .. "_Icon"])
+		_G['AtlasLootMenuItem_' .. i .. '_Icon']:SetTexCoord(unpack(E.TexCoords))
+		_G['AtlasLootMenuItem_' .. i]:CreateBackdrop('Default')
+		_G['AtlasLootMenuItem_' .. i].backdrop:SetOutside(_G['AtlasLootMenuItem_' .. i .. '_Icon'])
 	end
 
 	S:HandleButton(AtlasLoot10Man25ManSwitch)
@@ -100,16 +100,16 @@ S:AddCallbackForAddon("AtlasLoot", "AtlasLoot", function()
 	AtlasLootServerQueryButton:Height(24)
 	AtlasLootItemsFrame_BACK:Height(24)
 
-	AtlasLoot10Man25ManSwitch:Point("BOTTOM", -130, 3)
-	AtlasLootServerQueryButton:Point("BOTTOM", 131, 3)
-	AtlasLootItemsFrame_BACK:Point("BOTTOM", 0, 3)
+	AtlasLoot10Man25ManSwitch:Point('BOTTOM', -130, 3)
+	AtlasLootServerQueryButton:Point('BOTTOM', 131, 3)
+	AtlasLootItemsFrame_BACK:Point('BOTTOM', 0, 3)
 
-	AtlasLootItemsFrame_Heroic:Point("BOTTOM", -185, 28)
-	AtlasLootFilterCheck:Point("BOTTOM", 115, 28)
-	AtlasLootQuickLooksButton:Point("BOTTOM", 58, 32)
+	AtlasLootItemsFrame_Heroic:Point('BOTTOM', -185, 28)
+	AtlasLootFilterCheck:Point('BOTTOM', 115, 28)
+	AtlasLootQuickLooksButton:Point('BOTTOM', 58, 32)
 
-	AtlasLootItemsFrame_PREV:Point("BOTTOMLEFT", 7, 6)
-	AtlasLootItemsFrame_NEXT:Point("BOTTOMRIGHT", -6, 6)
+	AtlasLootItemsFrame_PREV:Point('BOTTOMLEFT', 7, 6)
+	AtlasLootItemsFrame_NEXT:Point('BOTTOMRIGHT', -6, 6)
 
 	S:HandleCheckBox(AtlasLootOptionsFrameDefaultTT)
 	S:HandleCheckBox(AtlasLootOptionsFrameLootlinkTT)
@@ -134,20 +134,20 @@ S:AddCallbackForAddon("AtlasLoot", "AtlasLoot", function()
 	S:HandleButton(AtlasLootOptionsFrame_FuBarHide)
 
 	AtlasLootPanel:StripTextures()
-	AtlasLootPanel:SetTemplate("Transparent")
+	AtlasLootPanel:SetTemplate('Transparent')
 
 	S:HandleButton(AtlasLootPanel_WorldEvents)
-	AtlasLootPanel_WorldEvents:Point("LEFT", AtlasLootPanel, "LEFT", 7, 29)
+	AtlasLootPanel_WorldEvents:Point('LEFT', AtlasLootPanel, 'LEFT', 7, 29)
 	S:HandleButton(AtlasLootPanel_Sets)
-	AtlasLootPanel_Sets:Point("LEFT", AtlasLootPanel_WorldEvents, "RIGHT", 2, 0)
+	AtlasLootPanel_Sets:Point('LEFT', AtlasLootPanel_WorldEvents, 'RIGHT', 2, 0)
 	S:HandleButton(AtlasLootPanel_Reputation)
-	AtlasLootPanel_Reputation:Point("LEFT", AtlasLootPanel_Sets, "RIGHT", 2, 0)
+	AtlasLootPanel_Reputation:Point('LEFT', AtlasLootPanel_Sets, 'RIGHT', 2, 0)
 	S:HandleButton(AtlasLootPanel_PvP)
-	AtlasLootPanel_PvP:Point("LEFT", AtlasLootPanel_Reputation, "RIGHT", 2, 0)
+	AtlasLootPanel_PvP:Point('LEFT', AtlasLootPanel_Reputation, 'RIGHT', 2, 0)
 	S:HandleButton(AtlasLootPanel_Crafting)
-	AtlasLootPanel_Crafting:Point("LEFT", AtlasLootPanel_PvP, "RIGHT", 2, 0)
+	AtlasLootPanel_Crafting:Point('LEFT', AtlasLootPanel_PvP, 'RIGHT', 2, 0)
 	S:HandleButton(AtlasLootPanel_WishList)
-	AtlasLootPanel_WishList:Point("LEFT", AtlasLootPanel_Crafting, "RIGHT", 2, 0)
+	AtlasLootPanel_WishList:Point('LEFT', AtlasLootPanel_Crafting, 'RIGHT', 2, 0)
 	S:HandleButton(AtlasLootPanel_Options)
 	S:HandleButton(AtlasLootPanel_LoadModules)
 	S:HandleButton(AtlasLootPanel_Preset1)
@@ -159,33 +159,33 @@ S:AddCallbackForAddon("AtlasLoot", "AtlasLoot", function()
 	AtlasLootSearchBox:Height(20)
 	S:HandleButton(AtlasLootSearchButton)
 	AtlasLootSearchButton:Height(22)
-	AtlasLootSearchButton:Point("LEFT", AtlasLootSearchBox, "RIGHT", 3, 0)
+	AtlasLootSearchButton:Point('LEFT', AtlasLootSearchBox, 'RIGHT', 3, 0)
 	S:HandleNextPrevButton(AtlasLootSearchOptionsButton)
-	AtlasLootSearchOptionsButton:Point("LEFT", AtlasLootSearchButton, "RIGHT", 2, 0)
+	AtlasLootSearchOptionsButton:Point('LEFT', AtlasLootSearchButton, 'RIGHT', 2, 0)
 	S:HandleButton(AtlasLootSearchClearButton)
 	AtlasLootSearchClearButton:Height(22)
-	AtlasLootSearchClearButton:Point("LEFT", AtlasLootSearchOptionsButton, "RIGHT", 2, 0)
+	AtlasLootSearchClearButton:Point('LEFT', AtlasLootSearchOptionsButton, 'RIGHT', 2, 0)
 	S:HandleButton(AtlasLootLastResultButton)
 	AtlasLootLastResultButton:Height(22)
-	AtlasLootLastResultButton:Point("LEFT", AtlasLootSearchClearButton, "RIGHT", 2, 0)
+	AtlasLootLastResultButton:Point('LEFT', AtlasLootSearchClearButton, 'RIGHT', 2, 0)
 
-	if AS:IsAddonEnabled("Atlas") then
-		hooksecurefunc("AtlasLoot_SetupForAtlas", function()
-			AtlasLootInfo:Point("TOPLEFT", 546, 15)
-			AtlasLootPanel:Point("TOP", "AtlasFrame", "BOTTOM", 0, 1)
+	if AS:IsAddonEnabled('Atlas') then
+		hooksecurefunc('AtlasLoot_SetupForAtlas', function()
+			AtlasLootInfo:Point('TOPLEFT', 546, 15)
+			AtlasLootPanel:Point('TOP', 'AtlasFrame', 'BOTTOM', 0, 1)
 		end)
 
-		hooksecurefunc("AtlasLoot_SetItemInfoFrame", function(pFrame)
+		hooksecurefunc('AtlasLoot_SetItemInfoFrame', function(pFrame)
 			if not pFrame or pFrame == AtlasFrame then
-				AtlasLootItemsFrame:Point("TOPLEFT", 15, -74)
+				AtlasLootItemsFrame:Point('TOPLEFT', 15, -74)
 			end
 		end)
 	end
 
-	AS:SkinLibrary("Dewdrop-2.0")
+	AS:SkinLibrary('Dewdrop-2.0')
 end)
 
-S:AddCallbackForAddon("AtlasLootFu", "AtlasLootFu", function()
-	AS:SkinLibrary("AceAddon-2.0")
-	AS:SkinLibrary("Tablet-2.0")
+S:AddCallbackForAddon('AtlasLootFu', 'AtlasLootFu', function()
+	AS:SkinLibrary('AceAddon-2.0')
+	AS:SkinLibrary('Tablet-2.0')
 end)

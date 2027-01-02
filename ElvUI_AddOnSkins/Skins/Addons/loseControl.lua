@@ -1,8 +1,8 @@
 local E, L, V, P, G = unpack(ElvUI)
-local S = E:GetModule("Skins")
-local AS = E:GetModule("AddOnSkins")
+local S = E:GetModule('Skins')
+local AS = E:GetModule('AddOnSkins')
 
-if not AS:IsAddonLODorEnabled("LoseControl") then return end
+if not AS:IsAddonLODorEnabled('LoseControl') then return end
 
 local _G = _G
 local unpack = unpack
@@ -12,24 +12,24 @@ local hooksecurefunc = hooksecurefunc
 -- LoseControl 3.33
 -- https://www.curseforge.com/wow/addons/losecontrol/files/417954
 
-S:AddCallbackForAddon("LoseControl", "LoseControl", function()
+S:AddCallbackForAddon('LoseControl', 'LoseControl', function()
 	if not E.private.addOnSkins.LoseControl then return end
 
-	local framePrefix = "LoseControl"
+	local framePrefix = 'LoseControl'
 
 	local frameUnits = {
-		"player",
-		"target",
-		"focus",
-		"party1",
-		"party2",
-		"party3",
-		"party4",
-		"arena1",
-		"arena2",
-		"arena3",
-		"arena4",
-		"arena5",
+		'player',
+		'target',
+		'focus',
+		'party1',
+		'party2',
+		'party3',
+		'party4',
+		'arena1',
+		'arena2',
+		'arena3',
+		'arena4',
+		'arena5',
 	}
 
 	local function fixParent(self, parent)
@@ -48,7 +48,7 @@ S:AddCallbackForAddon("LoseControl", "LoseControl", function()
 
 		E:RegisterCooldown(frame)
 
-		hooksecurefunc(frame, "SetParent", fixParent)
+		hooksecurefunc(frame, 'SetParent', fixParent)
 		frame.SetSize = frame.Size
 
 		frame.inSkinned = true
@@ -58,7 +58,7 @@ S:AddCallbackForAddon("LoseControl", "LoseControl", function()
 		skinIcon(_G[framePrefix..frameUnit])
 	end
 
-	hooksecurefunc(_G["LoseControlplayer"].__index, "new", function(_, unitID)
+	hooksecurefunc(_G['LoseControlplayer'].__index, 'new', function(_, unitID)
 		skinIcon(_G[framePrefix..unitID])
 	end)
 end)

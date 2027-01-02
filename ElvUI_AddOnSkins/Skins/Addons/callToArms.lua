@@ -1,8 +1,8 @@
 local E, L, V, P, G = unpack(ElvUI)
-local S = E:GetModule("Skins")
-local AS = E:GetModule("AddOnSkins")
+local S = E:GetModule('Skins')
+local AS = E:GetModule('AddOnSkins')
 
-if not AS:IsAddonLODorEnabled("CallToArms") then return end
+if not AS:IsAddonLODorEnabled('CallToArms') then return end
 
 local _G = _G
 local ipairs = ipairs
@@ -10,7 +10,7 @@ local select = select
 
 -- CallToArms r303
 
-S:AddCallbackForAddon("CallToArms", "CallToArms", function()
+S:AddCallbackForAddon('CallToArms', 'CallToArms', function()
 	if not E.private.addOnSkins.CallToArms then return end
 
 	local frames = {
@@ -106,7 +106,7 @@ S:AddCallbackForAddon("CallToArms", "CallToArms", function()
 	}
 
 	for _, frame in ipairs(frames) do
-		frame:SetTemplate("Transparent")
+		frame:SetTemplate('Transparent')
 	end
 	for _, button in ipairs(buttons) do
 		S:HandleButton(button)
@@ -123,9 +123,9 @@ S:AddCallbackForAddon("CallToArms", "CallToArms", function()
 	for _, tab in ipairs(tabNames) do
 		S:HandleTab(tab)
 
-		local text = _G[tab:GetName().."Text"]
+		local text = _G[tab:GetName()..'Text']
 		text:ClearAllPoints()
-		text:Point("CENTER", 0, 1)
+		text:Point('CENTER', 0, 1)
 	end
 
 	local function editboxClearFocus(self)
@@ -138,51 +138,51 @@ S:AddCallbackForAddon("CallToArms", "CallToArms", function()
 
 		S:HandleEditBox(editBox)
 
-		if not editBox:GetScript("OnEnterPressed") then
-			editBox:SetScript("OnEnterPressed", editboxClearFocus)
+		if not editBox:GetScript('OnEnterPressed') then
+			editBox:SetScript('OnEnterPressed', editboxClearFocus)
 		end
-		if not editBox:GetScript("OnEscapePressed") then
-			editBox:SetScript("OnEscapePressed", editboxClearFocus)
+		if not editBox:GetScript('OnEscapePressed') then
+			editBox:SetScript('OnEscapePressed', editboxClearFocus)
 		end
 	end
 
 	CTA_MainFrame:StripTextures()
-	CTA_MainFrame:SetTemplate("Transparent")
+	CTA_MainFrame:SetTemplate('Transparent')
 	CTA_MainFrame:Height(500)
 
 	S:HandleCloseButton(CTA_MainFrameCloseButton, CTA_MainFrame)
 
-	CTA_SearchDropDown:Point("TOPLEFT", 4, -48)
+	CTA_SearchDropDown:Point('TOPLEFT', 4, -48)
 	S:HandleDropDownBox(CTA_SearchDropDown, 200)
 	S:HandleDropDownBox(CTA_PlayerClassDropDown, 100)
 	S:HandleDropDownBox(CTA_RoleplayDropDown, 100)
 
-	CTA_SearchFrame_ResultsPrev:Point("BOTTOM", -60, 7)
-	CTA_SearchFrame_ResultsNext:Point("BOTTOM", 60, 7)
+	CTA_SearchFrame_ResultsPrev:Point('BOTTOM', -60, 7)
+	CTA_SearchFrame_ResultsNext:Point('BOTTOM', 60, 7)
 
-	CTA_GreyListFramePrev:Point("BOTTOM", -60, 7)
-	CTA_GreyListFrameNext:Point("BOTTOM", 60, 7)
+	CTA_GreyListFramePrev:Point('BOTTOM', -60, 7)
+	CTA_GreyListFrameNext:Point('BOTTOM', 60, 7)
 
-	CTA_ShowSearchButton:Point("TOPLEFT", CTA_MainFrame, "BOTTOMLEFT", 0, 2)
-	CTA_ShowMyRaidButton:Point("TOPLEFT", CTA_ShowSearchButton, "TOPRIGHT", -15, 0)
-	CTA_ShowLFGButton:Point("TOPLEFT", CTA_ShowMyRaidButton, "TOPRIGHT", -15, 0)
-	CTA_ShowMFFButton:Point("TOPRIGHT", CTA_MainFrame, "BOTTOMRIGHT", 0, 2)
+	CTA_ShowSearchButton:Point('TOPLEFT', CTA_MainFrame, 'BOTTOMLEFT', 0, 2)
+	CTA_ShowMyRaidButton:Point('TOPLEFT', CTA_ShowSearchButton, 'TOPRIGHT', -15, 0)
+	CTA_ShowLFGButton:Point('TOPLEFT', CTA_ShowMyRaidButton, 'TOPRIGHT', -15, 0)
+	CTA_ShowMFFButton:Point('TOPRIGHT', CTA_MainFrame, 'BOTTOMRIGHT', 0, 2)
 
-	CTA_AnnounceToLFGButton2:Point("BOTTOM", 0, 90)
+	CTA_AnnounceToLFGButton2:Point('BOTTOM', 0, 90)
 
 	CTA_AcidEditDialog:StripTextures()
-	CTA_AcidEditDialog:SetTemplate("Default")
+	CTA_AcidEditDialog:SetTemplate('Default')
 
 	for i = 0, 10 do
-		_G["CTA_Acid"..i.."barBorder"]:SetTemplate("Transparent")
-		S:HandleButton(_G["CTA_Acid"..i.."DeleteButton"])
+		_G['CTA_Acid'..i..'barBorder']:SetTemplate('Transparent')
+		S:HandleButton(_G['CTA_Acid'..i..'DeleteButton'])
 
-		local button = _G["CTA_Acid"..i.."MoreButton"]
-		button:Point("TOPLEFT", 43, 0)
-		S:HandleNextPrevButton(button, "up")
+		local button = _G['CTA_Acid'..i..'MoreButton']
+		button:Point('TOPLEFT', 43, 0)
+		S:HandleNextPrevButton(button, 'up')
 
-		button = _G["CTA_Acid"..i.."LessButton"]
-		button:Point("TOPLEFT", 43, -30)
-		S:HandleNextPrevButton(button, "down")
+		button = _G['CTA_Acid'..i..'LessButton']
+		button:Point('TOPLEFT', 43, -30)
+		S:HandleNextPrevButton(button, 'down')
 	end
 end)

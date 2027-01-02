@@ -70,6 +70,7 @@ end
 
 S:AddCallbackForAddon('AwesomeCVar', 'AwesomeCVar', function()
     if not E.private.addOnSkins.AwesomeCVar then return end
+    if not _G.AwesomeCVarCloseButton then return end -- newer versions have their own ElvUI skin
 
     local frame = _G.AwesomeCVarFrame
     frame:StripTextures()

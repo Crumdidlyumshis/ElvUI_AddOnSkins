@@ -1,35 +1,35 @@
 local E, L, V, P, G = unpack(ElvUI)
-local S = E:GetModule("Skins")
-local AS = E:GetModule("AddOnSkins")
+local S = E:GetModule('Skins')
+local AS = E:GetModule('AddOnSkins')
 
-if not AS:IsAddonLODorEnabled("RCLootCouncil") then return end
+if not AS:IsAddonLODorEnabled('RCLootCouncil') then return end
 
 -- RCLootCouncil 2.0.4
 -- https://github.com/ajseward/RcLootCouncil-Wotlk
 
-S:AddCallbackForAddon("RCLootCouncil", "RCLootCouncil", function()
+S:AddCallbackForAddon('RCLootCouncil', 'RCLootCouncil', function()
 	if not E.private.addOnSkins.RCLootCouncil then return end
 
-	local RCLootCouncil = LibStub("AceAddon-3.0"):GetAddon("RCLootCouncil", true)
+	local RCLootCouncil = LibStub('AceAddon-3.0'):GetAddon('RCLootCouncil', true)
 	if not RCLootCouncil then return end
 
-	AS:SkinLibrary("DropDownMenu")
-	AS:SkinLibrary("LibDialog-1.0")
-	AS:SkinLibrary("ScrollingTable")
+	AS:SkinLibrary('DropDownMenu')
+	AS:SkinLibrary('LibDialog-1.0')
+	AS:SkinLibrary('ScrollingTable')
 
-	S:RawHook(RCLootCouncil, "CreateFrame", function(self, ...)
+	S:RawHook(RCLootCouncil, 'CreateFrame', function(self, ...)
 		local frame = S.hooks[self].CreateFrame(self, ...)
 
 		frame:SetScale(UIParent:GetScale())
-		frame.title:SetTemplate("Default")
-		frame.content:SetTemplate("Transparent")
+		frame.title:SetTemplate('Default')
+		frame.content:SetTemplate('Transparent')
 
 		frame.title:SetFrameLevel(frame:GetFrameLevel() + 3)
 
 		return frame
 	end)
 
-	S:RawHook(RCLootCouncil, "CreateButton", function(self, ...)
+	S:RawHook(RCLootCouncil, 'CreateButton', function(self, ...)
 		local button = S.hooks[self].CreateButton(self, ...)
 
 		S:HandleButton(button)
@@ -46,17 +46,17 @@ S:AddCallbackForAddon("RCLootCouncil", "RCLootCouncil", function()
 	local function skinIconButton(button)
 		button:SetTemplate()
 		button:StyleButton(nil, true, true)
-		button:GetNormalTexture():SetDrawLayer("ARTWORK")
-		hooksecurefunc(button, "SetNormalTexture", updateTexCoord)
+		button:GetNormalTexture():SetDrawLayer('ARTWORK')
+		hooksecurefunc(button, 'SetNormalTexture', updateTexCoord)
 	end
 
-	local votingFrame = RCLootCouncil:GetModule("RCVotingFrame", true)
+	local votingFrame = RCLootCouncil:GetModule('RCVotingFrame', true)
 	if votingFrame then
 		local function moreInfoSetTexture(self, texture)
 			local normalTexture = self:GetNormalTexture()
 			local pushedTexture = self:GetPushedTexture()
 
-			local arrowDir = texture == "Interface\\Buttons\\UI-SpellbookIcon-PrevPage-Up" and "left" or "right"
+			local arrowDir = texture == 'Interface\\Buttons\\UI-SpellbookIcon-PrevPage-Up' and 'left' or 'right'
 			normalTexture:SetRotation(S.ArrowRotation[arrowDir])
 			pushedTexture:SetRotation(S.ArrowRotation[arrowDir])
 		end
@@ -67,30 +67,30 @@ S:AddCallbackForAddon("RCLootCouncil", "RCLootCouncil", function()
 			end
 		end
 
-		S:RawHook(votingFrame, "GetFrame", function(self, ...)
+		S:RawHook(votingFrame, 'GetFrame', function(self, ...)
 			local frame = S.hooks[self].GetFrame(self, ...)
-			S:Unhook(self, "GetFrame")
+			S:Unhook(self, 'GetFrame')
 
 			skinIconButton(frame.itemIcon)
 
-			S:HandleNextPrevButton(frame.moreInfoBtn, "right")
+			S:HandleNextPrevButton(frame.moreInfoBtn, 'right')
 
 			frame.moreInfoBtn.SetNormalTexture = moreInfoSetTexture
 			frame.moreInfoBtn.SetPushedTexture = E.noop
 
-			E:GetModule("Tooltip"):HookScript(frame.moreInfo, "OnShow", "SetStyle")
+			E:GetModule('Tooltip'):HookScript(frame.moreInfo, 'OnShow', 'SetStyle')
 
-			frame.filter:HookScript("OnEnter", S.SetModifiedBackdrop)
-			frame.filter:HookScript("OnLeave", S.SetOriginalBackdrop)
+			frame.filter:HookScript('OnEnter', S.SetModifiedBackdrop)
+			frame.filter:HookScript('OnLeave', S.SetOriginalBackdrop)
 
 			return frame
 		end)
 
-		S:RawHook(votingFrame, "UpdateSessionButton", function(self, ...)
+		S:RawHook(votingFrame, 'UpdateSessionButton', function(self, ...)
 			local button = S.hooks[self].UpdateSessionButton(self, ...)
 
 			if not button.isSkinned then
-				hooksecurefunc(button, "SetBackdropBorderColor", setBackdropBorderColor)
+				hooksecurefunc(button, 'SetBackdropBorderColor', setBackdropBorderColor)
 				skinIconButton(button)
 				button.SetBackdrop = E.noop
 				button.isSkinned = true
@@ -100,39 +100,39 @@ S:AddCallbackForAddon("RCLootCouncil", "RCLootCouncil", function()
 		end)
 	end
 
-	local lootFrame = RCLootCouncil:GetModule("RCLootFrame", true)
+	local lootFrame = RCLootCouncil:GetModule('RCLootFrame', true)
 	if lootFrame then
 		local function updateTexCoord(self)
 			self.icon:GetNormalTexture():SetTexCoord(unpack(E.TexCoords))
 		end
 
-		S:RawHook(lootFrame, "GetEntry", function(self, ...)
+		S:RawHook(lootFrame, 'GetEntry', function(self, ...)
 			local frame = S.hooks[self].GetEntry(self, ...)
 
-			frame:SetTemplate("Transparent")
+			frame:SetTemplate('Transparent')
 			skinIconButton(frame.icon)
-			hooksecurefunc(frame, "Show", updateTexCoord)
+			hooksecurefunc(frame, 'Show', updateTexCoord)
 
 			return frame
 		end)
 	end
 
-	local sessionFrame = RCLootCouncil:GetModule("RCSessionFrame", true)
+	local sessionFrame = RCLootCouncil:GetModule('RCSessionFrame', true)
 	if sessionFrame then
-		S:RawHook(sessionFrame, "GetFrame", function(self, ...)
+		S:RawHook(sessionFrame, 'GetFrame', function(self, ...)
 			local frame = S.hooks[self].GetFrame(self, ...)
-			S:Unhook(self, "GetFrame")
+			S:Unhook(self, 'GetFrame')
 
 			S:HandleCheckBox(frame.toggle)
 
 			return frame
 		end)
 
-		S:SecureHook(sessionFrame, "SetCellItemIcon", function(_, frame)
+		S:SecureHook(sessionFrame, 'SetCellItemIcon', function(_, frame)
 			frame:SetTemplate()
 			frame:StyleButton(nil, true, true)
 			local normalTexture = frame:GetNormalTexture()
-			normalTexture:SetDrawLayer("ARTWORK")
+			normalTexture:SetDrawLayer('ARTWORK')
 			normalTexture:SetTexCoord(unpack(E.TexCoords))
 			normalTexture:SetInside()
 		end)

@@ -1,55 +1,55 @@
 local E, L, V, P, G = unpack(ElvUI)
-local S = E:GetModule("Skins")
-local AS = E:GetModule("AddOnSkins")
+local S = E:GetModule('Skins')
+local AS = E:GetModule('AddOnSkins')
 
-if not AS:IsAddonLODorEnabled("LightHeaded") then return end
+if not AS:IsAddonLODorEnabled('LightHeaded') then return end
 
 local cos, pi = math.cos, math.pi
 
 -- LightHeaded r310
 
-S:AddCallbackForAddon("LightHeaded", "LightHeaded", function()
+S:AddCallbackForAddon('LightHeaded', 'LightHeaded', function()
 	if not E.private.addOnSkins.LightHeaded then return end
 
 	LightHeadedFrame:StripTextures()
-	LightHeadedFrame:SetTemplate("Transparent")
+	LightHeadedFrame:SetTemplate('Transparent')
 	LightHeadedFrame:Height(424)
-	LightHeadedFrame:Point("LEFT", QuestLogFrame, "RIGHT", -2, 0)
+	LightHeadedFrame:Point('LEFT', QuestLogFrame, 'RIGHT', -2, 0)
 
 	LightHeadedFrame.handle:SetParent(QuestLogFrame) -- ignore LightHeadedFrame alpha
 	LightHeadedFrame.handle:StripTextures()
-	LightHeadedFrame.handle:SetTemplate("Default")
-	LightHeadedFrame.handle:Point("LEFT", LightHeadedFrame, "RIGHT", -1, 0)
+	LightHeadedFrame.handle:SetTemplate('Default')
+	LightHeadedFrame.handle:Point('LEFT', LightHeadedFrame, 'RIGHT', -1, 0)
 
 	LightHeadedSearchBox:Width(281)
-	LightHeadedSearchBox:Point("TOP", LightHeadedFrame, "TOP", 0, -30)
+	LightHeadedSearchBox:Point('TOP', LightHeadedFrame, 'TOP', 0, -30)
 	S:HandleEditBox(LightHeadedSearchBox)
 
 	S:HandleCloseButton(LightHeadedFrame.close, LightHeadedFrame)
 
-	LightHeadedScrollFrame:CreateBackdrop("Transparent")
-	LightHeadedScrollFrame.backdrop:Point("TOPLEFT", -1, 2)
-	LightHeadedScrollFrame.backdrop:Point("BOTTOMRIGHT", 1, -2)
+	LightHeadedScrollFrame:CreateBackdrop('Transparent')
+	LightHeadedScrollFrame.backdrop:Point('TOPLEFT', -1, 2)
+	LightHeadedScrollFrame.backdrop:Point('BOTTOMRIGHT', 1, -2)
 
-	LightHeadedScrollFrame:Point("TOPLEFT", 9, -75)
-	LightHeadedScrollFrame:Point("BOTTOMRIGHT", -30, 55)
+	LightHeadedScrollFrame:Point('TOPLEFT', 9, -75)
+	LightHeadedScrollFrame:Point('BOTTOMRIGHT', -30, 55)
 
-	LightHeadedScrollFrameScrollBar:Point("TOPLEFT", LightHeadedScrollFrame, "TOPRIGHT", 4, -17)
-	LightHeadedScrollFrameScrollBar:Point("BOTTOMLEFT", LightHeadedScrollFrame, "BOTTOMRIGHT", 4, 17)
+	LightHeadedScrollFrameScrollBar:Point('TOPLEFT', LightHeadedScrollFrame, 'TOPRIGHT', 4, -17)
+	LightHeadedScrollFrameScrollBar:Point('BOTTOMLEFT', LightHeadedScrollFrame, 'BOTTOMRIGHT', 4, 17)
 
-	S:HandleNextPrevButton(LightHeadedFrameSub.next, "right")
-	S:HandleNextPrevButton(LightHeadedFrameSub.prev, "left")
+	S:HandleNextPrevButton(LightHeadedFrameSub.next, 'right')
+	S:HandleNextPrevButton(LightHeadedFrameSub.prev, 'left')
 
 	S:HandleScrollBar(LightHeadedScrollFrameScrollBar)
 
-	LightHeadedTooltip:SetTemplate("Transparent")
-	hooksecurefunc(LightHeaded, "OnHyperlinkEnter", function()
+	LightHeadedTooltip:SetTemplate('Transparent')
+	hooksecurefunc(LightHeaded, 'OnHyperlinkEnter', function()
 		local backdrop = E.media.backdropfadecolor
 		local border = E.media.bordercolor
 		LightHeadedTooltip:SetBackdropColor(backdrop[1], backdrop[2], backdrop[3], backdrop[4])
 		LightHeadedTooltip:SetBackdropBorderColor(border[1], border[2], border[3])
 	end)
-	hooksecurefunc(LightHeaded, "OnHyperlinkClick", function()
+	hooksecurefunc(LightHeaded, 'OnHyperlinkClick', function()
 		LightHeadedTooltip:Hide()
 	end)
 
@@ -57,17 +57,17 @@ S:AddCallbackForAddon("LightHeaded", "LightHeaded", function()
 
 	local function UpdatePosition()
 		if LightHeaded.db.profile.open then
-			LightHeadedFrame:Point("LEFT", QuestLogFrame, "RIGHT", QLFrameOffsetXOpened, 0)
+			LightHeadedFrame:Point('LEFT', QuestLogFrame, 'RIGHT', QLFrameOffsetXOpened, 0)
 		else
 			LightHeadedFrame:SetAlpha(0)
 			LightHeadedFrameSub:SetAlpha(1)
-			LightHeadedFrame:Point("LEFT", QuestLogFrame, "RIGHT", QLFrameOffsetXClosed, 0)
+			LightHeadedFrame:Point('LEFT', QuestLogFrame, 'RIGHT', QLFrameOffsetXClosed, 0)
 		end
 	end
 
 	UpdatePosition()
 
-	hooksecurefunc(LightHeaded, "LockUnlockFrame", function()
+	hooksecurefunc(LightHeaded, 'LockUnlockFrame', function()
 		LightHeadedFrame:Height(424)
 		UpdatePosition()
 	end)
@@ -96,7 +96,7 @@ S:AddCallbackForAddon("LightHeaded", "LightHeaded", function()
 			closedX = temp
 			count = 0
 			totalElapsed = 0
-			self:SetScript("OnUpdate", nil)
+			self:SetScript('OnUpdate', nil)
 
 			if not LightHeaded.db.profile.open then
 				if LightHeadedFrameSub.justclosed then
@@ -125,15 +125,15 @@ S:AddCallbackForAddon("LightHeaded", "LightHeaded", function()
 		local status = mod * totalElapsed
 		local offset = cosineInterpolation(closedX, openedX, status)
 
-		self:Point("LEFT", QuestLogFrame, "RIGHT", offset, 0)
+		self:Point('LEFT', QuestLogFrame, 'RIGHT', offset, 0)
 		self:SetAlpha(LightHeaded.db.profile.lhopen and (1 - status) or status)
 	end
 
-	LightHeadedFrame.handle:SetScript("OnClick", function()
-		LightHeadedFrame:SetScript("OnUpdate", OnUpdate)
+	LightHeadedFrame.handle:SetScript('OnClick', function()
+		LightHeadedFrame:SetScript('OnUpdate', OnUpdate)
 
 		if LightHeaded.db.profile.sound then
-			PlaySoundFile("Sound\\Doodad\\Karazahn_WoodenDoors_Close_A.wav")
+			PlaySoundFile('Sound\\Doodad\\Karazahn_WoodenDoors_Close_A.wav')
 		end
 
 		LightHeaded.db.profile.lhopen = not LightHeaded.db.profile.lhopen

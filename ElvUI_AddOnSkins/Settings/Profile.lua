@@ -1,29 +1,29 @@
 local E, L, V, P, G = unpack(ElvUI)
 
 P.addOnSkins = {
-	skadaTemplate = "Default",
+	skadaTemplate = 'Default',
 	skadaTemplateGloss = false,
-	skadaTitleTemplate = "Default",
+	skadaTitleTemplate = 'Default',
 	skadaTitleTemplateGloss = true,
 
-	recountTemplate = "Transparent",
+	recountTemplate = 'Transparent',
 	recountTemplateGloss = false,
-	recountTitleTemplate = "Default",
+	recountTitleTemplate = 'Default',
 	recountTitleTemplateGloss = true,
 
-	omenTemplate = "Transparent",
+	omenTemplate = 'Transparent',
 	omenTemplateGloss = false,
-	omenTitleTemplate = "Default",
+	omenTitleTemplate = 'Default',
 	omenTitleTemplateGloss = true,
 
 	dbmBarHeight = 22,
 	dbmBarTextYOffset = 3,
-	dbmFont = "PT Sans Narrow",
+	dbmFont = 'PT Sans Narrow',
 	dbmFontSize = 12,
-	dbmFontOutline = "OUTLINE",
+	dbmFontOutline = 'OUTLINE',
 	dbmIconXOffset = E.Border + E.Spacing,
 	dbmIconSize = 1,
-	dbmTemplate = "Default",
+	dbmTemplate = 'Default',
 	DBMSkinHalf = false,
 
 	weakAuraAuraBar = true,
@@ -31,22 +31,22 @@ P.addOnSkins = {
 
 	chatBarSize = 16,
 	chatBarSpacing = 1,
-	chatBarTextPoint = "CENTER",
+	chatBarTextPoint = 'CENTER',
 	chatBarTextXOffset = -1,
 	chatBarTextYOffset = 0,
 
 	bigwigsBarHeight = 14,
 	bigwigsFontSize = 10,
-	bigwigsFontOutline = "NONE",
+	bigwigsFontOutline = 'NONE',
 
 	embed = {
-		embedType = "DISABLE",
-		leftWindow = "Omen",
-		rightWindow = "Recount",
+		embedType = 'DISABLE',
+		leftWindow = 'Omen',
+		rightWindow = 'Recount',
 		rightChatPanel = true,
 		leftWindowWidth = 203,
 		belowTopTab = false,
-		hideChat = "NONE",
+		hideChat = 'NONE',
 		combatOnly = false,
 		combatDelay = 10,
 	}
