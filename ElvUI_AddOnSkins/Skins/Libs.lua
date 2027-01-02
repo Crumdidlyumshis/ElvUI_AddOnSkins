@@ -490,6 +490,7 @@ local function SkinAzDropDown(libName)
 		f.button:Point("TOPRIGHT", -2, -2)
 		f.button:Point("BOTTOMRIGHT", -2, 2)
 		f.button:Size(20)
+		if S.SetDropDownArrowSize then S:SetDropDownArrowSize(f.button, 20) end
 
 		return f
 	end)
@@ -937,6 +938,7 @@ local function SkinWaterfall(lib)
 		S:HandleNextPrevButton(self.button, "down", dropdownArrowColor)
 		self.button:Size(16)
 		self.button:Point("RIGHT", self.frame, "RIGHT", -22, 0)
+		if S.SetDropDownArrowSize then S:SetDropDownArrowSize(self.button, 20) end
 
 		self.pullout:SetTemplate("Default")
 	end)
