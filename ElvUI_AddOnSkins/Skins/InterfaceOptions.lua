@@ -38,6 +38,9 @@ local function SkinButton(button)
 		S:HandleCloseButton(button)
 	elseif FindTexture(button, 'ui%-panel%-button') or FindTexture(button, 'ui%-dialogbox%-button') then
 		S:HandleButton(button)
+	elseif HasTexture(normal, 'ui%-plusbutton') or HasTexture(normal, 'ui%-minusbutton') then
+		S:HandleCollapseTexture(button, true)
+		button:SetHighlightTexture(E.ClearTexture)
 	end
 end
 
@@ -63,6 +66,8 @@ local function SkinEditBox(editBox)
 
 	if found then
 		S:HandleEditBox(editBox)
+	elseif HasBackdrop(editBox, 'edgeFile', 'ui%-tooltip%-border') then
+		editBox:SetTemplate('Transparent')
 	end
 end
 
@@ -96,9 +101,18 @@ local function SkinFrame(frame)
 
 	local name = frame:GetName()
 	local middle = frame.Middle or (name and _G[name..'Middle'])
+	local corner = name and _G[name..'TopLeft']
 	if HasTexture(middle, 'charactercreate%-labelframe') then
 		S:HandleDropDownBox(frame, middle:GetWidth() + 50)
 	elseif HasBackdrop(frame, 'edgeFile', 'ui%-tooltip%-border') then
+		frame:SetTemplate('Transparent')
+	elseif HasTexture(corner, 'ui%-tooltip%-border') then -- a border made of textures
+		for _, region in next, { frame:GetRegions() } do
+			if HasTexture(region, 'ui%-tooltip%-border') or HasTexture(region, 'ui%-optionsframe%-spacer') then
+				region:Hide()
+			end
+		end
+
 		frame:SetTemplate('Transparent')
 	end
 end
