@@ -645,7 +645,7 @@ S:AddCallbackForAddon("DBM-GUI", "DBM-GUI", function()
 			button:ClearAllPoints()
 			button:Point("RIGHT", dropdown, "RIGHT", -3, 0)
 			button:Size(16)
-			if S.SetDropDownArrowSize then S:SetDropDownArrowSize(button, 20) end
+			if S.SetDropDownArrowSize then S:SetDropDownArrowSize(button) end
 		end
 
 		if text then
